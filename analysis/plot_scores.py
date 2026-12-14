@@ -10,6 +10,7 @@ ZRS orthologs up to and including boa drove normal ZPA activity; python drove
 almost none and king cobra none at all.
 """
 
+import math
 import textwrap
 from pathlib import Path
 
@@ -47,8 +48,14 @@ def main():
                   color=[COLORS[k] for k in df.klass], zorder=3)
 
     # Direct value labels: required relief for the yellow slot's sub-3:1 contrast.
-    lo = df.mean_log_likelihood.min()
-    ax.set_ylim(lo * 1.18, 0)
+    # A uniform guess over {A,C,G,T} scores -ln(4). It is the only defensible
+    # reference line here: it shows how little signal the model extracts at all.
+    chance = -math.log(4)
+    ax.set_ylim(chance * 1.10, 0)
+    ax.axhline(chance, color=MUTED, lw=1.2, ls=(0, (5, 3)), zorder=4)
+    ax.annotate(f"uniform A/C/G/T baseline ({chance:.3f})", (len(df) - 0.45, chance),
+                textcoords="offset points", xytext=(0, 5), ha="right", va="bottom",
+                fontsize=8.5, color=MUTED, zorder=5)
     for b, v in zip(bars, df.mean_log_likelihood):
         ax.annotate(f"{v:.3f}", (b.get_x() + b.get_width() / 2, v), textcoords="offset points",
                     xytext=(0, -11), ha="center", va="top", fontsize=9, color=INK, zorder=4)

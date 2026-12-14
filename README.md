@@ -7,8 +7,29 @@ log-likelihood tracks the enhancer degradation reported by Kvon et al. 2016
 
 ## Status
 
-Sequence retrieval is done and verified. **Evo 2 inference has not been run** —
-no scores, CSV, or figure exist yet.
+Complete and run. **The result is negative: the metric fails its control.**
+
+| Species | Limb status | Mean log-likelihood | Core − own flanks |
+|---|---|---|---|
+| *Mus musculus* | full (reference) | −1.332 | **−0.015** |
+| *Alligator mississippiensis* | full | −1.326 | −0.015 |
+| *Anolis carolinensis* | full | −1.322 | −0.008 |
+| *Python bivittatus* | vestigial | −1.328 | −0.028 |
+| *Thamnophis sirtalis* | limbless | **−1.063** | −0.072 |
+| *Notechis scutatus* | limbless | **−1.194** | +0.073 |
+
+Uniform A/C/G/T baseline = −ln(4) = **−1.386**.
+
+The predicted gradient does not appear; its inverse roughly does. More
+importantly, the deeply conserved **mouse ZRS scores worse than its own
+neutral flanking DNA** — so mean log-likelihood does not distinguish a
+functional enhancer from neutral sequence at the same locus, independent of
+anything about snakes. The elevated *Thamnophis* score traces to a tandem
+repeat (`GGGGAGGGATTATTTT` ×2) that an autoregressive model predicts almost
+perfectly: repetitive is not the same as functional.
+
+Treat this repo as a **negative methods result**, not as evidence about limb
+evolution. See the manuscript's Section 5 for what a valid design would require.
 
 ## Pipeline
 

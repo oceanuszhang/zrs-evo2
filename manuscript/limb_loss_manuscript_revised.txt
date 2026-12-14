@@ -5,9 +5,9 @@ QSB 253 - Evo-Devo, Fall 2026
 Dr. Amemiya
 
 [REVISED DRAFT. Section 7 gives full computational methods, accessions, and data
-and code availability. Section 5 now describes a pipeline that has been built and run
-through sequence retrieval; Evo 2 scoring has NOT yet been executed, so this
-draft contains no model results. Placeholders are marked [PENDING]. A list of
+and code availability. The pilot described in Section 5 has now been run end to
+end. Its result is negative and is reported as such: the scoring metric fails a
+within-species control, so the biological hypothesis remains untested. A list of
 substantive corrections made to the previous draft appears at the end.]
 
 
@@ -262,7 +262,71 @@ which Kvon et al. likewise failed to find the element. Whether this reflects tru
 sequence loss in this lineage or a persistent alignment/assembly limitation is
 not resolvable with the present data; it is flagged rather than interpreted.
 
-  [PENDING] Evo 2 log-likelihood scores and figure.
+Pilot result: the hypothesis is not supported, and the metric fails its own
+control. Mean per-base log-likelihoods under Evo 2 7B, both strands averaged, were:
+
+  Mus musculus          -1.332      Python bivittatus    -1.328
+  Alligator miss.       -1.326      Thamnophis sirtalis  -1.063
+  Anolis carolinensis   -1.322      Notechis scutatus    -1.194
+
+Three features of this result matter more than the ordering.
+
+First, the ordering is reversed with respect to the prediction. The two fully
+limbless snakes score highest, and the functional mouse reference scores lowest.
+Nothing in the predicted gradient appears; what appears is close to its inverse.
+
+Second, the absolute values are barely distinguishable from chance. A uniform
+guess over the four nucleotides scores -ln(4) = -1.386 nats. Mouse, alligator,
+Anolis, and python all fall within 0.06 nats of that baseline, so the model is
+extracting very little information about these sequences in the first place.
+Differences of 0.005 nats among the limbed species cannot bear interpretive
+weight when the whole dynamic range above chance is 0.06.
+
+Third, and decisively, the within-species control fails. Comparing each ZRS core
+against 500 bp of its own immediately flanking genomic sequence - the control
+built into the retrieval step for exactly this purpose - the mouse ZRS, one of
+the most deeply conserved regulatory elements in vertebrates, scores 0.015 nats
+WORSE than its own neutral flanking DNA. The same holds for alligator (-0.015),
+Anolis (-0.008), and python (-0.028). If mean log-likelihood indexed regulatory
+integrity, the functional mouse enhancer would have to outscore its own neutral
+flanks. It does not. The metric therefore lacks construct validity for this task,
+and this conclusion does not depend on anything about snakes.
+
+The elevated snake scores have a mundane explanation. Inspecting per-position
+scores, the Thamnophis signal is driven by a localized tandem repeat within the
+recovered interval (GGGGAGGGATTATTTT, repeated directly), where the model
+predicts the second copy almost perfectly. An autoregressive model assigns high
+likelihood to repetitive sequence because repetition is predictable, not because
+it is functional. Repetitiveness and regulatory integrity are different
+properties, and mean log-likelihood cannot distinguish them. The two highest
+scorers are also the two sequences with the weakest retrieval support
+(Thamnophis chained from three HSPs across 1,222 bp; Notechis at 48% query
+coverage), so part of the spread may additionally reflect non-homologous sequence
+in the compared intervals.
+
+A further limitation is that these sequences were scored in isolation, at 0.8-2.2
+kb, whereas Evo 2 was trained at 8 kb to 1 Mb context. Scoring an enhancer
+stripped of its genomic context may remove exactly the long-range information the
+model relies on. Per-position scores do not improve as context accumulates within
+these fragments, so context starvation does not by itself explain the near-chance
+performance, but it remains a confound that a stronger design would eliminate by
+scoring the element in situ within a megabase window.
+
+Taken together, the pilot does not test the hypothesis; it tests the instrument,
+and the instrument fails. Mean per-base log-likelihood from Evo 2 7B, applied to
+isolated orthologous enhancer sequences, does not distinguish a functional
+enhancer from neutral DNA at the same locus in the same genome. Any extension to
+the full limb GRN (Section 5, Extension) must therefore either validate a
+different statistic against positive and negative controls before use - for
+example, likelihood in genomic context, embedding-based classification trained on
+known active and inactive elements, or in-silico mutagenesis relative to the
+element's own ancestral reconstruction - or abandon the foundation-model approach
+for this question in favor of established comparative-genomic methods such as
+phyloP or phastCons constraint scoring, which are built for precisely this
+inference and have known null distributions.
+
+This is a negative result about method, not about biology. It leaves the
+biological hypothesis in Section 5 untested.
 
 Controls and confounds. The central threat to this design is that snake genomes
 differ from lizard and mouse genomes in base composition, repeat content, and
@@ -433,9 +497,9 @@ All code is available at https://github.com/oceanuszhang/zrs-evo2
 
 7.6 Reproducibility and current status
 
-Sequence retrieval has been run and its output is version-controlled. Evo 2
-scoring has not yet been executed; no log-likelihood values appear in this paper,
-and the corresponding results and figure are marked [PENDING]. Retrieval is
+Sequence retrieval and Evo 2 scoring have both been run, and their outputs are
+version-controlled (results/zrs_scores.csv, per-position scores under
+results/per_token/, and results/zrs_figure.png). Retrieval is
 deterministic given the NCBI records cited above, with the caveat that RefSeq
 assemblies and annotations are revised over time, so re-running against future
 assembly versions may shift coordinates.
