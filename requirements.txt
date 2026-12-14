@@ -1,0 +1,6 @@
+biopython>=1.84
+pandas
+matplotlib
+seaborn
+# modal: use your existing Modal CLI install (not pinned here)
+# blastn (BLAST+) must be on PATH for data/fetch_zrs.py, e.g. `brew install blast`

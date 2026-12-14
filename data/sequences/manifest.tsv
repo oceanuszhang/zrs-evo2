@@ -1,0 +1,8 @@
+order	key	species	common_name	limb_status	kvon2016	assembly	query	status	lmbr1_gene_id	accession	start	end	strand	length	identity	core_cov	n_hsps	best_evalue
+0	mus_musculus	Mus musculus	house mouse	full limbs (query / positive control)	functional (reference)	GRCm38 (mm10)	mus_musculus	ok		NC_000071.6	29314887	29315677	+	791	1.0	1.0	1	0.0
+1	alligator_mississippiensis	Alligator mississippiensis	American alligator	full limbs (outgroup)	not tested (chicken ZRS functional)	GCF_030867095.1	mus_musculus	ok	102574032	NC_081828.1	203281962	203282779	-	818	0.8129	0.981	1	0.0
+2	anolis_carolinensis	Anolis carolinensis	green anole	full limbs	functional (lacZ like mouse)	GCF_035594765.1	mus_musculus	ok	100555075	NC_085846.1	108671432	108672248	-	817	0.7643	0.9317	1	1.12e-150
+3	python_bivittatus	Python bivittatus	Burmese python	vestigial hindlimbs	lost ZPA activity; knock-in gives severely truncated limbs	GCF_059951505.1	mus_musculus	ok	103067019	NW_028277088.1	8409583	8410397	+	815	0.7944	0.5917	1	6.69e-116
+4	thamnophis_sirtalis	Thamnophis sirtalis	common garter snake	limbless (colubrid)	not tested	GCF_051295495.1	python_bivittatus	ok	106556917	NW_028261384.1	12199173	12200394	+	1222	0.8297	0.9644	3	2.55e-98
+5	pantherophis_guttatus	Pantherophis guttatus	corn snake	limbless (colubrid)	not tested (no ZRS found in 2015 assembly)	GCF_059756535.1	python_bivittatus	not_found	117654804	NC_142066.1						0.0613		
+6	notechis_scutatus	Notechis scutatus	mainland tiger snake	limbless (elapid)	not tested (king cobra ZRS: no activity, knock-in = null)	GCF_049901735.1	python_bivittatus	ok	113420814	NC_142025.1	9893934	9894857	+	924	0.8444	0.4798	2	1.64e-69
