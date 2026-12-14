@@ -35,8 +35,11 @@ def collect(f):
                 items.append((f"ax{k}.tick", tick.get_text()[:32], tick.get_window_extent(r)))
         lg = ax.get_legend()
         if lg is not None:
-            for t in lg.get_texts():
-                items.append((f"ax{k}.legend", t.get_text()[:32], t.get_window_extent(r)))
+            # get_title() too: a legend title is drawn text like any other and has
+            # collided with an axis label here before.
+            for t in list(lg.get_texts()) + [lg.get_title()]:
+                if t.get_text().strip():
+                    items.append((f"ax{k}.legend", t.get_text()[:32], t.get_window_extent(r)))
     for t in f.texts:
         items.append(("figure", t.get_text().replace("\n", " ")[:32], t.get_window_extent(r)))
     for lg in f.legends:

@@ -88,6 +88,19 @@ def lab(ax, x=None, y=None):
         ax.set_ylabel(y, fontsize=8.4)
 
 
+def _is_categorical(axis):
+    """True if this axis is labelled with names rather than numbers."""
+    for t in axis.get_ticklabels():
+        txt = t.get_text().replace("\u2212", "-").strip()
+        if not txt:
+            continue
+        try:
+            float(txt)
+        except ValueError:
+            return True
+    return False
+
+
 def trim_edge_ticks(ax, frac=0.10):
     """Drop tick values sitting within frac of either limit.
 
@@ -96,6 +109,10 @@ def trim_edge_ticks(ax, frac=0.10):
     after autoscaling, so it does not depend on hand-chosen tick lists.
     """
     for axis in (ax.xaxis, ax.yaxis):
+        if _is_categorical(axis):
+            # Species rows carry names, not values: dropping an edge tick silently
+            # deletes a label and leaves its data row unlabelled. Never trim these.
+            continue
         lo, hi = axis.get_view_interval()
         span = hi - lo
         if span <= 0:
@@ -145,7 +162,7 @@ def fig1():
     a1.set_title("core (filled) vs GC-matched background (open)", fontsize=8.6, pad=7)
     a1.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=v, label=k, markersize=6.5)
                        for k, v in LIMB_C.items()], fontsize=7.2, frameon=False,
-              loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3,
+              loc="upper center", bbox_to_anchor=(0.5, -0.255), ncol=3,
               title="limb state", title_fontsize=7)
 
     xs = [0, 1, 2]
@@ -160,7 +177,8 @@ def fig1():
     a2.set_xlabel("left context available")
     a2.set_ylabel(f"core − background (nats/bp)")
     a2.set_title("core below background: 5/6 at 0 ctx, 6/6 at ≥1 kb", fontsize=8.6, pad=7)
-    a2.legend(fontsize=7.0, frameon=False, ncol=2, loc="lower left")
+    a2.legend(fontsize=7.2, frameon=False, ncol=3, loc="upper center",
+              bbox_to_anchor=(0.5, -0.255), columnspacing=1.4, handletextpad=0.5)
     save(f, "fig1_construct_validity.png")
     return f
 

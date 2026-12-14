@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+% microtype is present on Overleaf but not in every local install
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\bibliographystyle{plainnat}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\sloppy
+
+\title{\textbf{From Limbs to Nothing:\\Regulatory Dismantling in Snake Limblessness}}
+\author{Oceanus Z.\\[0.3em]
+\normalsize QSB 253 --- Evo-Devo, Fall 2026 \\
+\normalsize Dr.\ Amemiya}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+\noindent
+This paper synthesizes the fossil, developmental, and genomic evidence for snake
+limb loss, and reports a pilot test of whether log-likelihood from a genomic
+foundation model (Evo~2 7B) can detect degradation of the ZRS limb enhancer across
+a squamate limb-loss gradient. The pilot is a negative result about method: the
+metric ranks a functionally validated enhancer core below GC-matched random DNA
+from its own locus in six of six species, shows no sensitivity peak at the ETS1
+site deleted in all snakes, and cannot distinguish the ancestral 17\,bp block from
+a shuffled copy of itself. The biological hypothesis is therefore left untested
+rather than rejected, and the control battery such a statistic must pass is
+specified.
+\end{abstract}
+\vspace{0.5em}
+
+
+\section{Introduction}
+
+Snake limblessness is one of the clearest examples of a developmental program being dismantled by evolution. Limbs are among the most deeply conserved structures in vertebrate biology---the genetic and cellular machinery that builds them has been running for over 375 million years. Yet snakes suppressed this entire program while leaving the underlying genes largely intact. How evolution achieves that, and what it reveals about how developmental systems can be modified or dismantled, is the central question this paper addresses.
+
+Limb development involves conserved signaling pathways, ancient enhancer elements, and transcription factor networks shared from fish to mammals. That snakes eliminated their limbs without destroying these genes makes limblessness a natural experiment in cis-regulatory evolution: the modification of when and where genes are expressed, rather than of the genes themselves. This paper synthesizes the fossil, developmental, and genomic evidence for snake limb loss and concludes with a research proposal to characterize the genome-wide extent of regulatory decay using genomic foundation models.
+
+\section{Evolutionary and comparative context}
+
+Snakes (Serpentes) are a derived lineage of squamate reptiles. Their position within Squamata is still debated: molecular phylogenies place them within Toxicofera, in a clade with anguimorphs (including monitor lizards) and iguanians, but the resolution among these groups varies among studies and among data types (\citealp{vidal2005}). What is not in dispute is that snakes are nested well inside the limbed squamate radiation, so limblessness is a derived condition and their ancestors had limbs. Limb loss has also occurred independently in many other squamate lineages (legless lizards such as \textit{Lerista} and \textit{Anguis}, amphisbaenians) and in caecilians, raising the question of whether convergent limblessness reuses the same regulatory mechanisms across lineages.
+
+The most informative early snake fossils include \textit{Najash rionegrina}, a Cretaceous terrestrial snake with robust hindlimbs and a sacrum (\citealp{apesteguia2006}), and marine forms such as \textit{Pachyrhachis problematicus}, which also show hindlimb remnants. A third specimen, \textit{Tetrapodophis amplectus}, was described as a four-legged snake (\citealp{martill2015}), but a first-hand reassessment of the specimen and its counterpart slab recovered it as a dolichosaurid marine lizard rather than a snake (\citealp{caldwell2021}); the specimen has also been largely inaccessible for further study. It should therefore not be cited as evidence for limbed snakes. The remaining fossils still establish that the ancestor of living snakes was limbed and that loss was progressive rather than sudden.
+
+Living snakes reflect this gradient: pythons and boas retain vestigial pelvic bones and small claw-like pelvic spurs; more derived colubrids and elapids retain nothing. This gradient of morphological reduction---from limbed fossil ancestors, to spurred pythons, to completely limbless colubrids and elapids---sets the stage for the molecular story.
+
+\section{Developmental mechanisms}
+
+
+
+\subsection{How limbs develop}
+
+Vertebrate limb development is controlled by two signaling centers in the limb bud. The Apical Ectodermal Ridge (AER) at the bud's tip secretes FGFs that drive outgrowth of the underlying mesenchyme. The Zone of Polarizing Activity (ZPA) at the posterior bud secretes Sonic hedgehog (SHH), which specifies digit identity along the anterior-posterior axis. The AER and ZPA maintain each other through a positive feedback loop: AER-FGFs sustain the ZPA, and SHH, via Grem1-mediated antagonism of BMP, sustains AER-FGF expression. The HoxD cluster, expressed in nested domains across the bud, contributes to proximal-distal and digit identity. This network is conserved across tetrapods and, in modified form, in fish fins.
+
+\subsection{Python limb buds: a program that starts but stops}
+
+\citet{cohn1999} showed that python hindlimb buds do initiate---a small mesenchymal bud forms at the appropriate axial position---but arrest early. The AER fails to mature, and the AER-ZPA feedback loop is never established. Without that loop, outgrowth cannot proceed and the bud remains vestigial. This is a form of heterochrony: the program starts on schedule but truncates before completion. The forelimb field is not initiated at all in snakes, which Cohn and Tickle attributed to the anterior expansion of Hox expression domains and the loss of a distinct cervical region---a different mechanism from the hindlimb arrest, and consistent with the modular, independently regulable organization of the two limb fields.
+
+\subsection{The ZRS enhancer: one broken element collapses the program}
+
+The molecular basis of the hindlimb arrest was identified by \citet{kvon2016}. The ZRS (Zone of Polarizing Activity Regulatory Sequence) is an ancient enhancer located about 1 Mb upstream of Shh, within an intron of LMBR1. It drives Shh expression specifically in the ZPA and is one of the most deeply conserved regulatory elements known---recognizable orthologs are present in cartilaginous and lobe-finned fishes, and Kvon et al. showed that the coelacanth ZRS drives correct posterior limb-bud expression in transgenic mice, and that a coelacanth ZRS knock-in supports development of fully formed mouse limbs. Conservation is thus functional across more than 400 million years of divergence.
+
+Kvon et al. tested ZRS orthologs from four snakes (boa, python, speckled rattlesnake, and king cobra), ten limbed tetrapods (human, mouse, cow, dolphin, horse, megabat, sloth, platypus, chicken, and \textit{Anolis} lizard), and two fishes (coelacanth and elephant shark), in transgenic mouse reporter assays, and followed this with CRISPR/Cas9 enhancer-swap knock-ins at the endogenous mouse ZRS. The limbed tetrapod and fish orthologs, including \textit{Anolis}, drove ZPA activity indistinguishable from the mouse enhancer. Among snakes, the pattern was progressive: the boa ZRS retained normal ZPA activity and showed the lowest substitution rate of the snakes examined; the python ZRS lost ZPA-specific activity, and python-ZRS knock-in mice developed severely truncated limbs retaining only rudimentary digits, driven by very weak residual Shh expression; the king cobra ZRS drove no ZPA activity at all, and cobra knock-in mice were indistinguishable from ZRS-null animals.
+
+Two qualifications matter for how cleanly this gradient should be read. First, the rattlesnake ZRS was not simply weaker: it drove ectopic limb-bud activity outside the ZPA, possibly related to a \textasciitilde{}180-bp insertion specific to the viper/rattlesnake lineage. Decay is therefore not strictly monotonic along the phylogeny. Second, no ZRS could be identified in the corn snake assembly available at the time, so that species was never tested.
+
+The critical point is that SHH itself is intact in snakes---it still patterns the neural tube, gut, and other tissues. Only its limb-specific expression domain was eliminated, through substitutions and small deletions in transcription factor binding sites within the ZRS. This is cis-regulatory evolution, and it illustrates why regulatory mutation is often the primary mechanism of morphological change: a tissue-specific enhancer can be broken without disrupting a pleiotropic gene's function everywhere else.
+
+\subsection{The 17-bp deletion and the reversibility problem}
+
+Kvon et al. also identified the specific lesion that matters most. A 17-bp deletion is the only sequence they found deleted in all snakes examined and present in all examined limbed vertebrates and fishes; it removes the 3' part of a conserved ETS binding motif (E1). Beyond it, all examined snakes have lost both the E0 and E1 ETS motifs, the rattlesnake has additionally lost E4, and the cobra has lost E2, and ETS and homeodomain sites lose their extra evolutionary constraint specifically in snake lineages (\citealp{kvon2016}, Table S5). Reintroducing those 17 bp into the python enhancer was sufficient to reinstate full enhancer activity in the posterior mesenchyme of the E11.5 mouse limb bud, and CRISPR/Cas9 knock-in of the resulting partially ancestral allele at the endogenous mouse locus gave mice with normal limbs.
+
+At the level of the ZRS, therefore, the lesion is not merely reversible in principle but was reversed experimentally by restoring 17 base pairs. Two qualifications keep that from meaning ''E1 is the limb switch''. Loss of E1 on its own does not switch the element off: it is not sufficient to alter limb-bud expression in mouse (Lettice et al., 2012), and the boa ZRS is active despite having lost both E0 and E1 (\citealp{kvon2016}). The 17 bp matter as the largest single step in a cumulative, progressive loss of function across the whole element, not as one deleted word that ends the sentence. Any claim that snake limblessness is irreversible therefore cannot rest on the ZRS alone; it has to rest on the state of the rest of the limb network---which is exactly what is unknown, and what Section 5 proposes to test.
+
+\subsection{HOXD enhancers in python hindlimb buds: the network is not uniformly decayed}
+
+\citet{leal2016} reached the ZRS independently and added the result that matters most for the proposal below. They confirmed the python lesion from the other direction: HAND2, HOXD13, and HOXA13---the trans-acting factors that bind the ZRS---are expressed normally in python hindlimb buds, so the defect is in the enhancer, not its inputs. They identified three deletions (DA, DB, DC) at the 5' ZPA-specifying end of the python ZRS, shared with Boa, leaving SHH transcription weak and transient and terminating the outgrowth circuit early.
+
+The decisive observation is what remains intact. HOXD digit enhancers are conserved in pythons, and HOXD expression in the hindlimb bud progresses to the distal, autopodial (digit) phase. Python leg buds go on to form transitory pre-chondrogenic condensations of the tibia, fibula, and footplate before regressing. Leal and Cohn drew the obvious inference: if limbs re-emerged in extinct snake lineages, that need not have required re-evolving lost structures de novo, but could have resulted from persistence of these embryonic legs.
+
+This is the single most important constraint on the hypothesis developed in Section 5. At least in pythons, and at least for the HOXD digit module, the downstream limb network has not decayed---it is conserved and still executing. Any cascade hypothesis has to be stated as a prediction about more derived snakes and about modules other than HOXD, not about the limb GRN as a whole.
+
+\section{Genomic perspective}
+
+Kvon et al. provided a deep, element-level view of one enhancer across many species---not a genome-wide survey. Within the ZRS, substitutions and small deletions in transcription factor binding sites accumulated progressively along the snake lineage: partially in pythons, more severely in the elapid lineage. Transcriptomic work on python limb buds is consistent with the downstream consequence: early limb markers such as Tbx4 and initial HoxD genes are present, while SHH target genes (Ptch1, Gli1, Grem1) are not, indicating arrest precisely at the stage where AER-ZPA feedback would normally begin.
+
+The ZRS, however, is one element among many hundreds that regulate limb development. The full limb GRN includes enhancers for FGF signaling, AER maintenance, HoxD expression at multiple stages, and digit specification. If the ZRS broke early in snake evolution, many downstream enhancers would have been released from selection---if SHH signaling never starts, elements responding to it are no longer needed---and could have accumulated neutral mutations over tens of millions of years. There is currently no genome-wide picture of this potential cascade. That gap motivates the research proposed below.
+
+\section{Proposed research: detecting regulatory decay with genomic foundation models}
+
+\textbf{The gap.} Nearly all molecular work on snake limb loss has focused on the ZRS. Whether other limb enhancers have degraded across the snake phylogeny, and whether the extent of decay tracks the degree of limb loss, is unknown.
+
+\textbf{Hypothesis.} Snake limb loss involved a cascade of regulatory decay across the limb GRN, not confined to the ZRS, and that decay is progressive: more extensive in colubrids and elapids (complete limb loss) than in pythons (vestigial hindlimbs).
+
+This must be stated carefully, because part of it is already falsified. \citet{leal2016} showed that HOXD digit enhancers are conserved and still functional in pythons (Section 3.5). The cascade hypothesis therefore cannot be that the limb GRN decays as a whole once the ZRS breaks. The defensible version is narrower and more interesting: decay should be concentrated in elements whose activation depends on ZPA-derived SHH---AER maintenance, Grem1, and SHH-responsive targets---while elements that retain SHH-independent roles elsewhere in the body, such as the HOXD digit enhancers active in other appendicular and axial contexts, should be preserved. Pythons, where the downstream modules demonstrably still run, then become the baseline against which colubrids and elapids---50+ million years further from a functional ZRS, and without even transitory limb buds---are compared. If decay is found in pythons at the same level as in elapids, the cascade model is wrong; if it is absent everywhere, the network is simply hierarchical and gated by the ZRS.
+
+\textbf{Rationale for the metric.} Genomic foundation models trained by next-token prediction on large genomic corpora assign higher likelihood to sequences that conform to the statistical regularities of functional DNA. A regulatory element that has drifted from its functional consensus---broken binding sites, altered motif spacing---should receive lower per-base log-likelihood than a conserved, functional ortholog. This is the same logic by which protein language models score mutant against wild-type proteins. The score is a proxy for regulatory integrity, not a prediction of expression level, and the proposal below treats it as a screening statistic to be validated, not as evidence on its own.
+
+\textbf{Pilot study (built, scored, and controlled).} As a feasibility test, the ZRS itself was retrieved and prepared for scoring across a limb-loss gradient:
+
+\begin{quote}\small\begin{tabbing}
+
+\textit{Mus musculus} (reference, full limbs) \\
+\textit{Alligator mississippiensis} (archosaur outgroup, full limbs) \\
+\textit{Anolis carolinensis} (lizard, full limbs) \\
+\textit{Python bivittatus} (vestigial hindlimbs) \\
+\textit{Thamnophis sirtalis} (colubrid, limbless) \\
+\textit{Notechis scutatus} (elapid, limbless)
+
+\end{tabbing}\end{quote}
+
+Full computational methods, assembly accessions, coordinates, software versions, and data and code availability are given in Section 7. In outline: orthologs were located by retrieving the LMBR1 locus from the current NCBI reference assembly of each species, aligning the mouse ZRS to it with blastn, chaining the resulting high-scoring pairs, and projecting the amniote-conserved core of the mouse element onto each species' coordinates. Because the snake sequences align poorly to mouse across much of the element, the non-python snakes were searched with the recovered python core as query. Each recovered core is scored with Evo 2 7B as the mean per-base log-likelihood, averaged over both strands, with per-position scores retained so that the lowest-scoring positions can be compared with the motifs Kvon et al. identified.
+
+Two observations from sequence retrieval are already worth reporting. First, the 17-bp ETS1-motif deletion described by Kvon et al. is recovered independently here: aligning the \textit{Anolis} core to the python core shows a single 17-bp gap in the python sequence at the expected position. This is a useful positive control on the retrieval pipeline. Second, no ZRS core passing the coverage threshold could be recovered from the current \textit{Pantherophis guttatus} reference assembly, despite that assembly being chromosome-level and far better than the 2015 assembly in which Kvon et al. likewise failed to find the element. Whether this reflects true sequence loss in this lineage or a persistent alignment/assembly limitation is not resolvable with the present data; it is flagged rather than interpreted.
+
+Pilot result: the hypothesis is not supported, and the metric fails its own control. Mean per-base log-likelihoods under Evo 2 7B, both strands averaged, were:
+
+\begin{quote}\small\begin{tabbing}
+
+\textit{Mus musculus}          -1.332      \textit{Python bivittatus}    -1.328 \\
+Alligator miss.       -1.326      \textit{Thamnophis sirtalis}  -1.063 \\
+\textit{Anolis carolinensis}   -1.322      \textit{Notechis scutatus}    -1.194
+
+\end{tabbing}\end{quote}
+
+Three features of this result matter more than the ordering.
+
+First, the ordering is reversed with respect to the prediction. The two fully limbless snakes score highest, and the functional mouse reference scores lowest. Nothing in the predicted gradient appears; what appears is close to its inverse.
+
+Second, the absolute values are barely distinguishable from chance. A uniform guess over the four nucleotides scores -ln(4) = -1.386 nats. Mouse, alligator, \textit{Anolis}, and python all fall within 0.06 nats of that baseline, so the model is extracting very little information about these sequences in the first place. Differences of 0.005 nats among the limbed species cannot bear interpretive weight when the whole dynamic range above chance is 0.06.
+
+Third, and decisively, the within-species control fails. Comparing each ZRS core against 500 bp of its own immediately flanking genomic sequence---the control built into the retrieval step for exactly this purpose---the mouse ZRS, one of the most deeply conserved regulatory elements in vertebrates, scores 0.015 nats WORSE than its own neutral flanking DNA. The same holds for alligator (-0.015), \textit{Anolis} (-0.008), and python (-0.028). If mean log-likelihood indexed regulatory integrity, the functional mouse enhancer would have to outscore its own neutral flanks. It does not. The metric therefore lacks construct validity for this task, and this conclusion does not depend on anything about snakes.
+
+The elevated snake scores are largely a retrieval artifact, and the explanation first offered here---a tandem repeat inside the \textit{Thamnophis} core---accounts for almost none of it. Masking both copies of GGGGAGGGATTATTTT (positions 903 and 921 of the 1,222-bp recovered interval) removes 0.019 of that interval's 0.323 nats of excess above the uniform baseline, i.e. 6\% (analysis/thamnophis\_artifact\_check.py, output in results/thamnophis\_artifact.txt). What does the work is that the interval is not orthologous throughout. Aligning each snake core back to the python core, 795 of the 1,222 \textit{Thamnophis} bases (65\%) are homologous and score -1.283, while the 427 bases that do not align score -0.655 and carry 79\% of the interval's total likelihood excess; in \textit{Notechis}, 190 non-homologous bases out of 924 carry 54\% of the excess. The two ''best-scoring ZRSs'' are the two intervals containing the most sequence that is not the ZRS. An autoregressive model assigns high likelihood to that sequence because it is locally repetitive and snake-typical, not because it is an enhancer, and the two species concerned are also the two with the weakest retrieval support (\textit{Thamnophis} chained from three HSPs across 1,222 bp; \textit{Notechis} at 48\% query coverage).
+
+That this is locus composition rather than regulatory state is visible in the correlation structure across all six species (Fig. 4). Score rises with the fraction of repeated 5-mers, but that relationship is a between-group artifact: the cross-species correlation between repeat fraction and score (r = +0.98) collapses to r = -0.06 within the four non-limbless species. GC behaves differently---its negative association with score holds within those species too, r = -0.51 across all six and r = -0.76 within them---so what survives is the generic compositional effect, not anything specific to limb loss. With n = 4 the within-group values are suggestive at best, and that is the point: limb state, repeat content and genome composition are collinear in a six-species design, so scoring six sequences cannot separate them.
+
+Context---the one objection with real force behind it---does not rescue the metric either. These sequences were scored in isolation at 0.8--2.2 kb, whereas Evo 2 was trained at 8 kb to 1 Mb, so the near-chance performance could in principle have been context starvation. To settle it, 240 kb loci were built for all six species (120 kb on each side of the recovered core; data/build\_loci.py) and the model run once per locus at single-nucleotide resolution on both strands, so that every comparison below is made inside the element's own genomic neighborhood.
+
+\textbf{Three controls, designed to give the metric every chance to work.} Each was run on the contextual pass just described; all values appear in results/controls.md and each figure's numbers are printed there too.
+
+\textbf{Control A---construct validity in genomic context (Fig.} 1, Fig. 5). For each species the core was compared with (i) 20 length- and GC-matched windows spread evenly across the same 240 kb locus (outside the element and at least 9 kb from either locus end), and (ii) the core's own dinucleotide shuffle, each scored with 0 bp, 1 kb and 8 kb of left context. The validated core is scored below that GC-matched random DNA from its own locus in 6/6 species at 1 kb and at 8 kb (mean -0.158 nats/bp at 8 kb; mouse -0.357, python -0.203, \textit{Anolis} -0.174, \textit{Notechis} -0.114, alligator -0.099, \textit{Thamnophis} -0.002) and in 5/6 at 0 bp, the exception being the inflated \textit{Thamnophis} interval (+0.013). Context does not rescue the element: across the four species whose intervals are orthologous throughout, the core's own score moves by at most 0.007 nats/bp between 0 and 8 kb of left context while its surrounding background becomes steadily more predictable, so the gap widens rather than closes. Against the shuffle control the margin in those same four species is only +0.007 to +0.019 nats/bp---one to two orders of magnitude smaller than the effect the statistic is supposed to measure---and the only large margins (+0.145, +0.304) belong again to the two limbless snakes, where shuffling destroys the repetitiveness the model is responding to. Within the locus itself (Fig. 5, results/locus\_landscape.csv) the core sits at the 5.6th to 13.7th percentile of 200 bp windows in mouse, alligator, \textit{Anolis} and python and at the 46.8th and 57.9th in \textit{Notechis} and \textit{Thamnophis}; it is an ordinary, mildly unlikely piece of its neighbourhood and never an outlier the model flags. Context starvation is therefore excluded as the explanation for the near-chance performance.
+
+\textbf{Control B---in silico saturation mutagenesis of the element (Fig.} 2). Each core was tiled with non-overlapping 20 bp blocks (27--28 blocks per species after reserving 12 for controls), and every block was mutated in place by permuting its own bases---identical mononucleotide composition, local syntax destroyed---with the effect taken as the paired change in log-likelihood over the block plus 40 bp on each side, at 8 kb of left context. If likelihood indexed regulatory integrity, the block carrying E1 should be a sensitivity peak. It is not one in any of the four species whose site places confidently: the E1 block ranks 22/27 in mouse, 22/28 in \textit{Anolis}, 17/28 in alligator and 21/28 in python (1 = most damaging), with z = +0.99, +0.76, -0.00 and +0.65 against the 12 blocks mutated identically but placed away from the mapped site. The mean over all blocks is -0.013 to -0.024 nats/bp, so an arbitrary 20 bp of this element is worth as much to the model as its ETS site. The reading is two-sided and should stay two-sided: the metric has no motif-level resolution, but E1 is also not individually essential in vivo (Section 3.4), so a flat mutagenesis profile is evidence about the tool, not about snake limb evolution.
+
+\textbf{Control C---ancestralization against composition- and position-matched nulls (Fig.} 3). The reversal experiment is the one Kvon et al. validated in vivo, so it was reproduced in silico, and the placement of the ancestral block was audited before any score was read. Donor = \textit{Anolis} 17-mer CAAGGAAGTTACCTCAG. In python it is missing as a single contiguous run across 14 of the 17 donor alignment columns with the conserved 16 bp 5' flank anchoring 2 bp from the mapped site, so that gap is placed confidently; the block is present at 15/17 columns in mouse and 16/17 in alligator. The corresponding sites in \textit{Thamnophis} and \textit{Notechis} fail the audit (gap runs of 7/17 and 0/17 columns; in \textit{Thamnophis} the flank anchor lands 286 bp from the alignment's gap, on the other copy of a tandem duplication, and in \textit{Notechis} there is no contiguous gap to place at all), which is itself evidence that those two retrievals are not the orthologous element; their constructs were scored, are retained in results/ctx/edits2.json, and are excluded from the analysis.
+
+Inserting the \textit{Anolis} 17-mer at the python gap raises the local likelihood by +0.0126 nats/bp, z = +1.89 against 12 position-matched insertions of the same block elsewhere in the same element. Stated alone that would look like resurrection. It is not: a dinucleotide-shuffled copy with identical composition at the same site gives +0.0119 (z = +1.80) and the reverse complement gives +0.0153 (z = +2.24). The true ancestral piece sits 0.35 null SD behind its own scrambled controls, so what the model prices is 17 bp of the right base composition inserted into a GC-poor neighbourhood, not restored regulatory information.
+
+Deleting the recipient bases that align to the donor block where it is intact (15 bp in mouse, 16 in alligator, 17 in \textit{Anolis}) separates from its nulls in one species of three: mouse -0.0131 (z = -2.27), \textit{Anolis} -0.0186 (z = -0.72), alligator -0.0075 (z = -0.52), against 11 position-matched deletions in mouse and 12 in the other two. With three tests, nulls of n = 11--12, and no correction for multiplicity, a single nominal 2.3 SD hit that does not replicate in the two other species carrying the site is not a signal---and it points the opposite way from Control B on the same mouse sequence, where the corresponding block was unremarkable (z = +0.99).
+
+Taken together, the pilot did not test the hypothesis; it audited the instrument, and the instrument failed every audit that could be run on it. Mean per-base log-likelihood from Evo 2 7B (i) ranks a validated enhancer core below GC-matched random DNA from its own locus in 6/6 species at 1 kb and at 8 kb of context, and in 5/6 at 0 bp (the exception being the non-orthologous \textit{Thamnophis} interval); (ii) is not locally sensitive to the binding site whose deletion is shared by all snakes; (iii) cannot tell the ancestral 17 bp from a shuffled copy of itself; and (iv) pays most for precisely the two intervals that contain the most non-orthologous sequence. None of these failures is specific to snakes or to this locus, and none is fixed by scoring more species.
+
+This is not a claim that genomic foundation models carry no regulatory information. Evo 2's published variant-effect results come from supervised fine-tuning on base-pair-resolution experimental tracks, not from raw likelihood (\citealp{nguyen2026}), and the gap this pilot exposes is exactly the gap between a sequence model's predictive likelihood and a functional readout. What the pilot does establish is the control battery any such statistic must pass on the ZRS before being trusted on elements nobody has assayed: core against GC-matched locus background, core against dinucleotide shuffle, mutagenesis against position-matched blocks, and ancestral insertion against composition- and position-matched nulls. Until that battery is passed, the extension to the full limb GRN should either use a supervised readout or return to comparative-genomic constraint methods such as phyloP and phastCons, which have known null distributions and are built for precisely this inference.
+
+This remains a negative result about method, not about biology. It leaves the biological hypothesis in Section 5 untested.
+
+\textbf{Controls and confounds, and what is still missing.} The central threat to this design is that snake genomes differ from lizard and mouse genomes in base composition, repeat content, and overall divergence from the model's training distribution. A lower score for a snake ZRS could therefore reflect how snake-like the sequence is rather than how degraded the enhancer is. Two of the three controls this demands are now in place: each species' element is expressed relative to its own genomic background (20 GC-matched windows spread across the same 240 kb locus, Control A), and length-matched flanking sequence from the same locus was retrieved alongside every core from the start. What remains unbuilt is the third: a background set of non-limb conserved noncoding elements from the same genomes, and a positive control set of enhancers known to remain under selection in snakes. Those would be needed to make any future gradient meaningful, because divergence time alone would produce a monotonic one across this species set---and because, as Control A shows, the null hypothesis this design was built to reject (the functional element above its own background) is rejected even for the mouse element that is known to work.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_construct_validity.png}
+  \caption{Construct validity: the validated core is not special to the model. (a) Per-species mean per-base log-prob of the ZRS core (filled circles) against the mean of 20 length- and GC-matched 1 kb windows drawn from the same 240 kb locus (open circles with ±1 SD bars), both scored with 8 kb of left context; the bold number beside each core is core minus background in nats/bp. (b) The same difference at 0 bp, 1 kb and 8 kb of left context per species, bands = ±1 SE of the background mean. The core is below its own locus background in 5/6 species at 0 bp and 6/6 at 1 kb and 8 kb.}
+  \label{fig:construct}
+\end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_ism_e1.png}
+  \caption{Saturation mutagenesis: the E1 ETS block is not a sensitivity peak. Each core was tiled with non-overlapping 20 bp blocks, 11--12 of them placed away from the mapped ETS site as controls, and every block permuted in place (composition preserved). (a) The E1 block's effect standardised against its own control set (z), with the control mean (bar), ±1 SD (line) and most extreme control (triangle). (b) The same effects raw, with the block's rank among all 27--28 blocks printed at right. Positive z would mean the ETS site is unusually important to the model; the four species whose site places confidently sit at z = +0.99, +0.76, -0.00, +0.65 and rank 17--22 of 27--28.}
+  \label{fig:ism}
+\end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_resurrection.png}
+  \caption{In-silico resurrection against matched nulls. (a) The \textit{Anolis} 17-mer inserted at the mapped python gap: the true block, a dinucleotide-shuffled block of identical composition, and the reverse complement, each with z against 12 position-matched insertions (grey band = ±1 SD of those, bar = their mean). (b) The same block deleted where it is still present (mouse, alligator, \textit{Anolis}) against 11--12 position-matched deletions. The true ancestral piece is indistinguishable from its own scrambled controls.}
+  \label{fig:resurrect}
+\end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_complexity_confound.png}
+  \caption{What the snake ''signal'' is: k-mer repetitiveness and base composition, not limb status. Core mean log-prob from the isolated-sequence pass---the first-pass per-token scores, taken without genomic context}
+  \label{fig:confound}
+\end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_locus_landscape.png}
+  \caption{Inside the 240 kb locus, the core is ordinary sequence. Per-species tracks of 200 bp smoothed mean per-base log-prob (forward and reverse-strand passes averaged) over ±42 kb around the core; shaded block = the ZRS core, dotted line and grey band = locus median ±1 SD, and the annotation gives core mean, locus median and their difference. In mouse, alligator, \textit{Anolis} and python the core sits at the 5.6th-13.7th percentile of the locus's own 200 bp windows---mildly unlikely, not flagged.}
+  \label{fig:landscape}
+\end{figure}
+
+\textbf{Extension to the full network.}
+\begin{enumerate}
+  \item Build a limb enhancer catalog from published ATAC-seq and H3K27ac ChIP-seq from mouse, chicken, and lizard limb buds, with target gene assignments.
+  \item Extract orthologous sequences at each locus across squamates, using whole-genome alignments where available and locus-anchored alignment (as in the pilot) where they are not.
+  \item Score each ortholog with Evo 2, normalized against the per-species background described above.
+  \item Test whether the number and severity of decayed enhancers correlates with phylogenetic position, using a phylogenetically corrected comparison rather than treating species as independent observations.
+  \item Validate top candidates by cloning lizard and snake versions and testing them in mouse or zebrafish transgenic reporter assays.
+\end{enumerate}
+\textbf{Expected outcomes.} Decay concentrated in SHH-dependent modules, and deeper in elapids than in pythons, would support regulatory network collapse: loss of ZRS function removed selective pressure on elements downstream of it, initiating a neutral decay cascade that entrenched limblessness. Given the 17-bp resurrection result, this is the only form the irreversibility argument can take---not that the ZRS lesion is unrepairable, but that in derived snakes there would no longer be an intact network to respond if it were repaired.
+
+The alternative outcome---decay confined to the ZRS, with downstream elements preserved across the phylogeny---would indicate a strongly hierarchical limb GRN gated by one upstream element. Two independent results already point that way: the python resurrection experiment (\citealp{kvon2016}) and the conservation of HOXD digit enhancers and transitory limb-bud condensations in pythons (\citealp{leal2016}). That is the outcome this proposal should expect, and the honest framing of the project is as a test of how far the python condition extends into more derived snakes, rather than as a search for a collapse that two prior studies give us reason to doubt.
+
+\section{Conclusion}
+
+Snake limb loss demonstrates that large morphological changes can be accomplished by modifying regulatory DNA rather than protein-coding genes. The SHH protein is intact in snakes; only its limb-specific enhancer was broken, progressively, by accumulated substitutions and a small deletion in binding sites. This exemplifies a broader evo-devo principle: when evolution modifies a trait controlled by a pleiotropic gene, it tends to act on tissue-specific regulatory elements rather than coding sequence, because regulatory change is modular.
+
+The proposed research extends the story from one well-characterized enhancer to the network around it. The question is not whether the ZRS can be repaired---Kvon et al. repaired it, with 17 base pairs---but whether anything would still be there to respond if it were. In pythons the answer is partly known and is yes: the downstream digit program still runs, and transitory legs still form. Whether that remains true in snakes that lost their limbs tens of millions of years earlier is what determines whether a dismantled developmental program is merely switched off or genuinely gone, and it speaks to the general question of when morphological losses become evolutionarily irreversible.
+
+\section{Computational methods, data, and code availability}
+
+
+
+\subsection{Sequence retrieval}
+
+ZRS orthologs were retrieved by locus-anchored alignment rather than from a whole-genome alignment. The mouse ZRS (GRCm38/mm10, NC\_000071.6:29,314,718- 29,316,469) was used as the reference element. For each target species, the LMBR1 gene record was located in NCBI Gene by symbol and taxon ID, and the annotated gene span plus 120 kb of flanking sequence on each side (data/build\_loci.py, CTX = 120,000) was retrieved from NCBI Nucleotide via Entrez E-utilities (Biopython 1.88). The mouse ZRS was aligned to each locus with blastn (BLAST+ 2.17.0+, task blastn, E-value threshold 1e-5). High-scoring segment pairs on the strand of the best-scoring hit and within 3 kb of it were chained, and the amniote-conserved core of the mouse element (positions 170--960 of the 1,752-bp reference, the interval over which alligator and \textit{Anolis} retain detectable homology) was projected onto each species' coordinates by linear offset from the outermost chained HSPs. Recovered cores were reverse-complemented where necessary so that all sequences are oriented as the mouse ZRS.
+
+Because snake sequences align poorly to mouse across much of the element, snakes other than \textit{Python bivittatus} were searched with the recovered python core as query rather than with the mouse element. Identity values reported for \textit{Thamnophis}, \textit{Pantherophis}, and \textit{Notechis} are therefore relative to python, not to mouse, and are not comparable to the alligator and \textit{Anolis} values. Loci whose best chain covered less than 25\% of the query were recorded as not found rather than written out; this threshold excluded \textit{Pantherophis guttatus} (6\% coverage).
+
+For each recovered core, a second FASTA containing the core plus 500 bp of flanking genomic sequence on each side was also written, to serve as the within-locus neutral-sequence comparison described in Section 5.
+
+Assemblies and coordinates (1-based, inclusive):
+
+\begin{quote}\small\begin{tabbing}
+
+\textit{Mus musculus}          GRCm38           NC\_000071.6:29,314,887--29,315,677 (+)   791 bp \\
+Alligator miss.       GCF\_030867095.1  NC\_081828.1:203,281,962--203,282,779 (-) 818 bp \\
+\textit{Anolis carolinensis}   GCF\_035594765.1  NC\_085846.1:108,671,432--108,672,248 (-) 817 bp \\
+\textit{Python bivittatus}     GCF\_059951505.1  NW\_028277088.1:8,409,583--8,410,397 (+)  815 bp \\
+\textit{Thamnophis sirtalis}   GCF\_051295495.1  NW\_028261384.1:12,199,173--12,200,394 (+) 1222 bp \\
+\textit{Notechis scutatus}     GCF\_049901735.1  NC\_142025.1:9,893,934--9,894,857 (+)     924 bp \\
+\textit{Pantherophis guttatus} GCF\_059756535.1  not recovered
+
+\end{tabbing}\end{quote}
+
+Note that several assembly accessions in common circulation for these species---including GCF\_000281125.3 (Alligator), GCF\_000186305.1 (Python), GCF\_001077635.1 (\textit{Thamnophis}), and GCF\_001185365.1 (\textit{Pantherophis})---are now suppressed or superseded in RefSeq. The current reference assemblies listed above were used instead. \textit{Notechis scutatus} was used for the elapid position because the available \textit{Naja naja} assembly (GCA\_009733165.1) is GenBank-only and carries no RefSeq LMBR1 annotation.
+
+\subsection{Model scoring}
+
+Sequences are scored with Evo 2 7B (arcinstitute/evo2\_7b; \citealp{nguyen2026}), a 7-billion-parameter StripedHyena-2 genomic language model trained by next-token-prediction at single-nucleotide resolution. The checkpoint is publicly available and not access-gated. The 7B checkpoints run in bfloat16 and do not require Transformer Engine or FP8 arithmetic; the 1B, 20B, and 40B checkpoints do require FP8 on NVIDIA Hopper hardware, which is why the 7B model was selected.
+
+For each sequence, the model's output logits are converted to log-probabilities by log-softmax over the nucleotide vocabulary, and the log-probability of the observed base is taken at each position, giving log p(x\_i | x\_<i) for i = 2..L. The reported statistic is the mean of these per-base log-likelihoods, in nats. Because the model is autoregressive and therefore directional, each sequence is scored on both strands---the sequence as retrieved and its reverse complement---and the two strand means are averaged. Per-position scores are retained in forward coordinates for both strands so that low-scoring positions can be compared against the transcription factor motifs reported by \citet{kvon2016}.
+
+\subsubsection{Genomic context and locus construction}
+
+Because the v1 pilot scored isolated elements, the controls below were run on 240 kb loci. For each species the LMBR1 region containing the recovered core was retrieved from the same assembly and accession as in Section 7.1, and written as core + 120,000 bp of upstream and 120,000 bp of downstream sequence, in the orientation of the mouse ZRS (data/build\_loci.py; locus lengths 240,791--241,222 bp, GC 0.394--0.428, core starting at offset 120,000 in all six). Each locus was scored in a single pass per strand on Modal with Evo 2 7B (modal\_ctx.py::locus; \textasciitilde{}676 tokens/s on A100--40GB including checkpoint load), giving per-base arrays of log p(x\_i | x\_<i) stored under results/ctx/locus\_<species>.npz. Those arrays are the input to the within-locus landscape (Fig. 5, analysis/landscape\_stats.py). The three controls below are separate scored passes: each construct is handed to modal\_ctx.py::win with a stated left context and scored on both strands, so a construct's score is its own inference run rather than a slice of the locus arrays.
+
+\textbf{Control A varies left context explicitly rather than taking it as given.} The core, 20 background windows, and four dinucleotide shuffles of the core were each scored at 0 bp, 1,000 bp and 8,192 bp of left context (modal\_ctx.py::ctxcurve; the shuffle figure quoted throughout is the mean over the four, whose SD is <= 0.004 nats/bp). Background windows are the same length as the species' core, N-free, matched to its GC content within 0.01 (relaxed to 0.03 for any species where no set of 20 could otherwise be found), spread evenly across the locus by a fixed stride, and kept outside the element and at least max(context) + 1,000 bp from either locus end so that every window is scored with as much context as the core has (modal\_ctx.py::windows).
+
+\subsubsection{Control constructs and the site-placement audit}
+
+\textbf{Control B is a block in-silico mutagenesis in which each mutation preserves base composition.} The element is tiled by non-overlapping 20 bp blocks; at each start position the block's 20 bases are permuted in place (scramble\_block), which leaves the mononucleotide composition of the element untouched while destroying its local syntax. The effect of a block is the paired change in mean log-likelihood over [start---40, start + 60) between mutant and reference, scored with 8,192 bp of left context. Twelve blocks that do not overlap the mapped E1 site, mutated identically, form the null set; the remaining 27--28 blocks are the sensitivity map, and the two blocks overlapping E1 are averaged into one site statistic (modal\_ctx.py::ism). Composition-preserving permutation is used rather than deletion because a deletion changes local GC and would confound syntax with composition, which is the confound Control A shows to be dominant here.
+
+\textbf{Control C requires knowing where the ancestral 17 bp used to be.} The donor block (CAAGGAAGTTACCTCAG, taken from the \textit{Anolis} core at offset 593) was projected onto each recipient core with a global pairwise alignment (Biopython PairwiseAligner; match +2, mismatch -3, gap open -8, gap extend -1, no end-gap penalty) between the two retrieved cores. A placement was accepted as confident only if (a) the recipient gaps across the 17 donor columns formed a single contiguous run of at least 12 of them, and (b) the conserved 16 bp 5' flank of the donor site, located independently by best-match scan (<= 4 mismatches, matches clustered within 25 bp), landed within 25 bp of the position the alignment implied. For the three species where the site is present, the accepted criterion is instead that at least 10 of 17 donor columns align in the recipient. On those terms python passes (gaps in 14 of 17 columns as one run; flank anchor 2 bp from the alignment's gap, 2/16 mismatches, 1 cluster), mouse and alligator are accepted as intact sites (15/17 and 16/17 columns aligned), and \textit{Thamnophis} (gap run 7/17; flank anchor 286 bp away from the implied site, 6/16 mismatches, 5 clusters) and \textit{Notechis} (gap run 0/17; 4 clusters) are rejected and excluded from interpretation (data/map\_e1.py; per-site audit table in results/controls.md, Section C0). Insertion nulls place the same block at 12 sites spread across the recipient core outside the mapped site; deletion nulls remove the aligned span at 11 sites in mouse and 12 in \textit{Anolis} and alligator. Piece-level controls are a dinucleotide shuffle (matched mononucleotide and dinucleotide composition) and the reverse complement.
+
+\subsubsection{Statistics}
+
+Effects are reported in nats/base. z values are (observed---mean of the matched null set) / sample SD of that null set, so each z is calibrated to the sensitivity of its own sequence at its own locus rather than to any cross-species scale; n = 11--12 for the Control C nulls and 18--25 blocks for the Control B nulls. No multiplicity correction is applied, and none of the claims below rests on a nominal p-value: the conclusions are that effects are absent or indistinguishable from matched controls, which a correction cannot rescue. Percentiles in Fig. 5 are computed over non-overlapping 200 bp windows tiling the full scored locus (analysis/landscape\_stats.py; results/locus\_landscape.csv). One ambiguous base per locus (the terminal N of the retrieved region) is excluded from means; this affects 1 of \textasciitilde{}240,800 bases.
+
+\subsubsection{Figures}
+
+Figures are drawn by analysis/plot\_controls.py (matplotlib 3.11.2, Agg backend, 200 dpi) into results/figures/, and read only the CSV/JSON files under results/---no figure carries a number that is not in those files. Fig. 4 encodes species in the marker and limb state in the colour, both read off one shared legend, because six species whose cores fall within 0.02 nats/bp of each other cannot be labelled at their points without the labels overlapping; the other figures label points directly, where their panels have room.
+
+Layout is checked programmatically rather than by eye. analysis/qa\_figures.py re-renders each figure with savefig disabled, takes the display bounding box of every drawn string (titles, subtitle, axis labels, ticks, in-panel annotations, legends) from the Agg renderer after the final tight\_layout, and exits nonzero if any two overlap by more than 2 px or if the figure subtitle intrudes into the topmost panel. The five figures pass with 0 overlaps among 163 text objects. The gate is checked against its own failure modes: re-running it with the header reservation disabled recovers 15 overlaps, and with the edge-tick trim disabled 4---the two defect classes it exists to catch (a subtitle landing on tick numbers, and an axis-edge tick label colliding with its neighbour's).
+
+\subsection{Compute environment}
+
+Retrieval and figure generation run locally (Python 3.11.9; Biopython 1.88, pandas 3.1.2, NumPy 2.4.6, matplotlib 3.11.2, seaborn 0.13.2; BLAST+ 2.17.0+).
+
+Inference runs on Modal (modal 1.6.4) on a single NVIDIA A100--40GB, in a debian\_slim container with Python 3.11, torch 2.7.1, flash-attn 2.8.0.post2, evo2 0.6.0, and vtx 1.1.0. Model weights are cached in a persistent Modal Volume and loaded once per container at startup rather than per request. Because the sequences are short (<2.5 kb) and few, wall-clock cost is dominated by container start and checkpoint load; a full scoring pass is a few minutes of GPU time.
+
+\subsection{Data availability}
+
+All sequence data derive from public NCBI records; no new sequence data were generated. The retrieved ZRS cores, the flanking-sequence controls, and a manifest recording the assembly, LMBR1 Gene ID, accession, coordinates, strand, alignment identity and query coverage for each species are included in the repository under data/sequences/. The retrieval script reproduces them from NCBI from scratch. Evo 2 model weights are available from the Hugging Face Hub (arcinstitute/evo2\_7b) and the OpenGenome2 training corpus from arcinstitute/opengenome2.
+
+\subsection{Code availability}
+
+All code is available at https://github.com/oceanuszhang/zrs-evo2 (commit 8a6da8f), under:
+
+\begin{quote}\small\begin{tabbing}
+
+data/fetch\_zrs.py        sequence retrieval and ortholog identification \\
+modal\_app.py             Evo 2 inference on Modal; per-base log-likelihoods \\
+score.py                 aggregation to per-species and per-position tables \\
+analysis/plot\_scores.py  figure generation
+
+\end{tabbing}\end{quote}
+
+\subsection{Reproducibility and current status}
+
+Sequence retrieval and Evo 2 scoring have both been run, and their outputs are version-controlled (results/zrs\_scores.csv, per-position scores under results/per\_token/, and results/zrs\_figure.png). Retrieval is deterministic given the NCBI records cited above, with the caveat that RefSeq assemblies and annotations are revised over time, so re-running against future assembly versions may shift coordinates.
+
+As a positive control on retrieval, the 17-bp deletion removing the ETS1 (E1) motif reported by \citet{kvon2016} was recovered independently: a blastn alignment of the \textit{Anolis} core against the python core shows a single 17-bp gap in the python sequence (CAAGGAAGTTACCTCAG) at the expected position.
+
+\subsection{Disclosure of tool use}
+
+The analysis pipeline described above (sequence retrieval, Modal inference app, aggregation, and figure code) was developed with the assistance of an AI coding assistant (Claude, Anthropic), which also checked the manuscript's factual claims against the primary literature and flagged several errors corrected in this revision. All scientific claims, interpretations, and the research proposal in Section 5 are the author's own, and all cited results were verified against the original publications. Course policy on permitted tool use should be confirmed before submission.
+
+\appendix
+\section{Control tables}
+
+These tables are generated directly from the committed result CSVs (\texttt{results/controls\_\{A,B,C\}\_*.csv}) so that the PDF is self-contained; they are the same numbers plotted in Figs.~1--3.
+
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Control A: core versus GC-matched locus background and dinucleotide shuffle, at 8\,kb of left context (nats/base).}
+  \label{tab:ctrlA}
+  \begin{tabular}{lrrrrrr}
+  \toprule
+  Species & Limb state & Core & GC-matched & $\Delta$ win & Shuffle & $\Delta$ shuf \\
+  \midrule
+  \textit{Mus musculus} & limbed & -1.3323 & -0.9753 & -0.3569 & -1.3395 & 0.0072 \\
+  \textit{Alligator mississippiensis} & limbed & -1.3261 & -1.2269 & -0.0993 & -1.3394 & 0.0133 \\
+  \textit{Anolis carolinensis} & limbed & -1.3160 & -1.1425 & -0.1735 & -1.3286 & 0.0126 \\
+  \textit{Python bivittatus} & vestigial & -1.3225 & -1.1198 & -0.2027 & -1.3411 & 0.0185 \\
+  \textit{Thamnophis sirtalis} & limbless & -1.0327 & -1.0305 & -0.0022 & -1.3370 & 0.3043 \\
+  \textit{Notechis scutatus} & limbless & -1.1776 & -1.0640 & -0.1136 & -1.3224 & 0.1448 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Control B: in-silico block mutagenesis at the E1 ETS site against position-matched control blocks.}
+  \label{tab:ctrlB}
+  \begin{tabular}{lrrrrrr}
+  \toprule
+  Species & E1 $\Delta$ & Null mean & Null SD & $z$ & Rank & Blocks \\
+  \midrule
+  \textit{Mus musculus} & +0.0021 & -0.0241 & 0.0289 & +0.99 & 22 & 27 \\
+  \textit{Alligator mississippiensis} & -0.0090 & -0.0133 & 0.0204 & -0.00 & 17 & 28 \\
+  \textit{Anolis carolinensis} & -0.0092 & -0.0217 & 0.0192 & +0.76 & 22 & 28 \\
+  \textit{Python bivittatus} & -0.0024 & -0.0130 & 0.0244 & +0.65 & 21 & 28 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Control C: ancestral-block insertion and deletion against composition- and position-matched nulls.}
+  \label{tab:ctrlC}
+  \begin{tabular}{lrrrrrrr}
+  \toprule
+  Species & Edit & $\Delta$ & $z$ & Shuf $\Delta$ & Shuf $z$ & RC $\Delta$ & RC $z$ \\
+  \midrule
+  \textit{Mus musculus} & delete & -0.0131 & -2.27 & --- & --- & --- & --- \\
+  \textit{Alligator mississippiensis} & delete & -0.0075 & -0.52 & --- & --- & --- & --- \\
+  \textit{Anolis carolinensis} & delete & -0.0186 & -0.72 & --- & --- & --- & --- \\
+  \textit{Python bivittatus} & insert & +0.0126 & +1.89 & +0.0119 & +1.80 & +0.0153 & +2.24 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\bibliography{refs}
+\end{document}

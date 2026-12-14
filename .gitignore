@@ -1,3 +1,11 @@
 .venv/
 data/raw/
 __pycache__/
+manuscript/overleaf/*.aux
+manuscript/overleaf/*.log
+manuscript/overleaf/*.out
+manuscript/overleaf/*.bbl
+manuscript/overleaf/*.blg
+manuscript/overleaf/*.fls
+manuscript/overleaf/*.fdb_latexmk
+manuscript/overleaf/main.pdf
