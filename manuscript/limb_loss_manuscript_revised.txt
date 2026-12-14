@@ -4,7 +4,8 @@ Oceanus Z.
 QSB 253 - Evo-Devo, Fall 2026
 Dr. Amemiya
 
-[REVISED DRAFT. Section 5 now describes a pipeline that has been built and run
+[REVISED DRAFT. Section 7 gives full computational methods, accessions, and data
+and code availability. Section 5 now describes a pipeline that has been built and run
 through sequence retrieval; Evo 2 scoring has NOT yet been executed, so this
 draft contains no model results. Placeholders are marked [PENDING]. A list of
 substantive corrections made to the previous draft appears at the end.]
@@ -238,8 +239,10 @@ retrieved and prepared for scoring across a limb-loss gradient:
   Thamnophis sirtalis (colubrid, limbless)
   Notechis scutatus (elapid, limbless)
 
-Orthologs were located by retrieving the LMBR1 locus from the current NCBI
-reference assembly of each species, aligning the mouse ZRS to it with blastn,
+Full computational methods, assembly accessions, coordinates, software versions,
+and data and code availability are given in Section 7. In outline: orthologs were
+located by retrieving the LMBR1 locus from the current NCBI reference assembly of
+each species, aligning the mouse ZRS to it with blastn,
 chaining the resulting high-scoring pairs, and projecting the amniote-conserved
 core of the mouse element onto each species' coordinates. Because the snake
 sequences align poorly to mouse across much of the element, the non-python snakes
@@ -326,6 +329,132 @@ that remains true in snakes that lost their limbs tens of millions of years
 earlier is what determines whether a dismantled developmental program is merely
 switched off or genuinely gone, and it speaks to the general question of when
 morphological losses become evolutionarily irreversible.
+
+
+7. COMPUTATIONAL METHODS, DATA, AND CODE AVAILABILITY
+
+7.1 Sequence retrieval
+
+ZRS orthologs were retrieved by locus-anchored alignment rather than from a
+whole-genome alignment. The mouse ZRS (GRCm38/mm10, NC_000071.6:29,314,718-
+29,316,469) was used as the reference element. For each target species, the LMBR1
+gene record was located in NCBI Gene by symbol and taxon ID, and the annotated
+gene span plus 50 kb of flanking sequence was retrieved from NCBI Nucleotide via
+Entrez E-utilities (Biopython 1.88). The mouse ZRS was aligned to each locus with
+blastn (BLAST+ 2.17.0+, task blastn, E-value threshold 1e-5). High-scoring
+segment pairs on the strand of the best-scoring hit and within 3 kb of it were
+chained, and the amniote-conserved core of the mouse element (positions 170-960
+of the 1,752-bp reference, the interval over which alligator and Anolis retain
+detectable homology) was projected onto each species' coordinates by linear
+offset from the outermost chained HSPs. Recovered cores were reverse-complemented
+where necessary so that all sequences are oriented as the mouse ZRS.
+
+Because snake sequences align poorly to mouse across much of the element, snakes
+other than Python bivittatus were searched with the recovered python core as
+query rather than with the mouse element. Identity values reported for
+Thamnophis, Pantherophis, and Notechis are therefore relative to python, not to
+mouse, and are not comparable to the alligator and Anolis values. Loci whose best
+chain covered less than 25% of the query were recorded as not found rather than
+written out; this threshold excluded Pantherophis guttatus (6% coverage).
+
+For each recovered core, a second FASTA containing the core plus 500 bp of
+flanking genomic sequence on each side was also written, to serve as the
+within-locus neutral-sequence comparison described in Section 5.
+
+Assemblies and coordinates (1-based, inclusive):
+
+  Mus musculus          GRCm38           NC_000071.6:29,314,887-29,315,677 (+)   791 bp
+  Alligator miss.       GCF_030867095.1  NC_081828.1:203,281,962-203,282,779 (-) 818 bp
+  Anolis carolinensis   GCF_035594765.1  NC_085846.1:108,671,432-108,672,248 (-) 817 bp
+  Python bivittatus     GCF_059951505.1  NW_028277088.1:8,409,583-8,410,397 (+)  815 bp
+  Thamnophis sirtalis   GCF_051295495.1  NW_028261384.1:12,199,173-12,200,394 (+) 1222 bp
+  Notechis scutatus     GCF_049901735.1  NC_142025.1:9,893,934-9,894,857 (+)     924 bp
+  Pantherophis guttatus GCF_059756535.1  not recovered
+
+Note that several assembly accessions in common circulation for these species -
+including GCF_000281125.3 (Alligator), GCF_000186305.1 (Python), GCF_001077635.1
+(Thamnophis), and GCF_001185365.1 (Pantherophis) - are now suppressed or
+superseded in RefSeq. The current reference assemblies listed above were used
+instead. Notechis scutatus was used for the elapid position because the available
+Naja naja assembly (GCA_009733165.1) is GenBank-only and carries no RefSeq LMBR1
+annotation.
+
+7.2 Model scoring
+
+Sequences are scored with Evo 2 7B (arcinstitute/evo2_7b; Nguyen et al., 2026), a
+7-billion-parameter StripedHyena-2 genomic language model trained by
+next-token-prediction at single-nucleotide resolution. The checkpoint is publicly
+available and not access-gated. The 7B checkpoints run in bfloat16 and do not
+require Transformer Engine or FP8 arithmetic; the 1B, 20B, and 40B checkpoints do
+require FP8 on NVIDIA Hopper hardware, which is why the 7B model was selected.
+
+For each sequence, the model's output logits are converted to log-probabilities
+by log-softmax over the nucleotide vocabulary, and the log-probability of the
+observed base is taken at each position, giving log p(x_i | x_<i) for i = 2..L.
+The reported statistic is the mean of these per-base log-likelihoods, in nats.
+Because the model is autoregressive and therefore directional, each sequence is
+scored on both strands - the sequence as retrieved and its reverse complement -
+and the two strand means are averaged. Per-position scores are retained in
+forward coordinates for both strands so that low-scoring positions can be
+compared against the transcription factor motifs reported by Kvon et al. (2016).
+
+7.3 Compute environment
+
+Retrieval and figure generation run locally (Python 3.11.9; Biopython 1.88,
+pandas 3.1.2, NumPy 2.4.6, matplotlib 3.11.2, seaborn 0.13.2; BLAST+ 2.17.0+).
+
+Inference runs on Modal (modal 1.6.4) on a single NVIDIA A100-40GB, in a
+debian_slim container with Python 3.11, torch 2.7.1, flash-attn 2.8.0.post2,
+evo2 0.6.0, and vtx 1.1.0. Model weights are cached in a persistent Modal Volume
+and loaded once per container at startup rather than per request. Because the
+sequences are short (<2.5 kb) and few, wall-clock cost is dominated by container
+start and checkpoint load; a full scoring pass is a few minutes of GPU time.
+
+7.4 Data availability
+
+All sequence data derive from public NCBI records; no new sequence data were
+generated. The retrieved ZRS cores, the flanking-sequence controls, and a
+manifest recording the assembly, LMBR1 Gene ID, accession, coordinates, strand,
+alignment identity and query coverage for each species are included in the
+repository under data/sequences/. The retrieval script reproduces them from NCBI
+from scratch. Evo 2 model weights are available from the Hugging Face Hub
+(arcinstitute/evo2_7b) and the OpenGenome2 training corpus from
+arcinstitute/opengenome2.
+
+7.5 Code availability
+
+All code is available at https://github.com/oceanuszhang/zrs-evo2
+(commit 8a6da8f), under:
+
+  data/fetch_zrs.py        sequence retrieval and ortholog identification
+  modal_app.py             Evo 2 inference on Modal; per-base log-likelihoods
+  score.py                 aggregation to per-species and per-position tables
+  analysis/plot_scores.py  figure generation
+
+7.6 Reproducibility and current status
+
+Sequence retrieval has been run and its output is version-controlled. Evo 2
+scoring has not yet been executed; no log-likelihood values appear in this paper,
+and the corresponding results and figure are marked [PENDING]. Retrieval is
+deterministic given the NCBI records cited above, with the caveat that RefSeq
+assemblies and annotations are revised over time, so re-running against future
+assembly versions may shift coordinates.
+
+As a positive control on retrieval, the 17-bp deletion removing the ETS1 (E1)
+motif reported by Kvon et al. (2016) was recovered independently: a blastn
+alignment of the Anolis core against the python core shows a single 17-bp gap in
+the python sequence (CAAGGAAGTTACCTCAG) at the expected position.
+
+7.7 Disclosure of tool use
+
+The analysis pipeline described above (sequence retrieval, Modal inference app,
+aggregation, and figure code) was developed with the assistance of an AI coding
+assistant (Claude, Anthropic), which also checked the manuscript's factual claims
+against the primary literature and flagged several errors corrected in this
+revision. All scientific claims, interpretations, and the research proposal in
+Section 5 are the author's own, and all cited results were verified against the
+original publications. Course policy on permitted tool use should be confirmed
+before submission.
 
 
 REFERENCES
@@ -440,7 +569,14 @@ REVISION NOTES (corrections to the previous draft)
     modules and to more derived snakes. As written previously, the proposal's
     central hypothesis was already contradicted by a paper the draft itself cited.
 
-12. Section 5 now reports two findings from the retrieval stage: independent
+12. Added Section 7 (Computational Methods, Data, and Code Availability) with
+    assembly accessions and coordinates, the alignment and scoring procedure,
+    software versions, compute environment, data and code availability including
+    the repository URL and commit, reproducibility status, and a disclosure of AI
+    tool use. The previous draft described a computational proposal with no
+    methods section, no accessions, and no code or data statement.
+
+13. Section 5 now reports two findings from the retrieval stage: independent
     recovery of the 17-bp deletion in the python ZRS, and failure to recover a
     ZRS core from the current corn snake reference assembly. No Evo 2 results are
     included, because scoring has not been run.
