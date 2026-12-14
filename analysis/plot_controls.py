@@ -21,7 +21,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES, FIG, CTX = ROOT / "results", ROOT / "results" / "figures", ROOT / "results" / "ctx"
 FIG.mkdir(parents=True, exist_ok=True)
 
-INK, MUTED, GRID, PAPER = "#232629", "#787b80", "#dedcd8", "#fbfaf8"
+# PAPER is the figure canvas and doubles as the knockout colour for marker faces
+# and edges, so it must match the page the figure sits on: white, for both the
+# LaTeX manuscript and GitHub. GRID is neutralised to suit it.
+INK, MUTED, GRID, PAPER = "#232629", "#787b80", "#e0e0e0", "#ffffff"
 TEAL, SAND, ROSE, SKY = "#3f7f8c", "#c08b3e", "#a8555f", "#6f93b8"
 LIMB_C = {"limbed": TEAL, "vestigial": SAND, "limbless": ROSE}
 ORDER = ["mus_musculus", "alligator_mississippiensis", "anolis_carolinensis",

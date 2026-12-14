@@ -41,8 +41,8 @@ def main():
               for r in df.itertuples()]
 
     fig, ax = plt.subplots(figsize=(9.0, 5.4))
-    fig.patch.set_facecolor("#fcfcfb")
-    ax.set_facecolor("#fcfcfb")
+    fig.patch.set_facecolor("#ffffff")
+    ax.set_facecolor("#ffffff")
     x = range(len(df))
     bars = ax.bar(x, df.mean_log_likelihood, width=0.62,
                   color=[COLORS[k] for k in df.klass], zorder=3)
@@ -69,7 +69,7 @@ def main():
                     "near-zero in python, zero in king cobra",
                     (edge + 0.1, 0.97), xycoords=("data", "axes fraction"),
                     va="top", ha="left", fontsize=8.5, color=MUTED, zorder=5,
-                    bbox=dict(boxstyle="round,pad=0.4", fc="#fcfcfb", ec="none", alpha=0.88))
+                    bbox=dict(boxstyle="round,pad=0.4", fc="#ffffff", ec="none", alpha=0.88))
 
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=8.5, color=INK, linespacing=1.3)
@@ -79,7 +79,7 @@ def main():
     ax.annotate(f"{df.model.iloc[0]}, ZRS core only, mean of both strands; "
                 "species ordered most- to least-limbed",
                 (0, 1.015), xycoords="axes fraction", fontsize=8.5, color=MUTED)
-    ax.grid(axis="y", color="#e6e5e1", lw=0.8, zorder=0)
+    ax.grid(axis="y", color="#e0e0e0", lw=0.8, zorder=0)
     ax.set_axisbelow(True)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
