@@ -1,0 +1,250 @@
+✓ Initialized. View run at 
+https://modal.com/apps/oceanus315/main/ap-xGa6WUI1kmOvJ4aWm1ehGH
+✓ Created objects.
+├── ✓ Uploaded /Users/oceanuszhang/zrs-evo2/modal_ctx.py
+├── ✓ Created Function CtxScorer.*.
+└── ✓ Created Function download_weights.
+[12/14/26 08:17:29] INFO     httpx2 - INFO - HTTP Request: GET   _client.py:1085
+                             https://huggingface.co/api/models/a                
+                             rcinstitute/evo2_7b/revision/main                  
+                             "HTTP/1.1 200 OK"                                  
+
+[1AFetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+[1AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 645.65it/s]
+Found complete file in repo: evo2_7b.pt
+/usr/local/lib/python3.11/site-packages/evo2/models.py:294: UserWarning: Transformer Engine not installed. Falling back to bf16 projections (use_fp8_input_projections=False).
+  warnings.warn(
+                    INFO     StripedHyena - INFO - Initializing     model.py:645
+                             StripedHyena with config:                          
+                             {'model_name': 'shc-evo2-7b-8k-2T-v2',             
+                             'vocab_size': 512, 'hidden_size':                  
+                             4096, 'num_filters': 4096,                         
+                             'hcl_layer_idxs': [2, 6, 9, 13, 16,                
+                             20, 23, 27, 30], 'hcm_layer_idxs': [1,             
+                             5, 8, 12, 15, 19, 22, 26, 29],                     
+                             'hcs_layer_idxs': [0, 4, 7, 11, 14,                
+                             18, 21, 25, 28], 'attn_layer_idxs':                
+                             [3, 10, 17, 24, 31],                               
+                             'hcm_filter_length': 128,                          
+                             'hcl_filter_groups': 4096,                         
+                             'hcm_filter_groups': 256,                          
+                             'hcs_filter_groups': 256,                          
+                             'hcs_filter_length': 7, 'num_layers':              
+                             32, 'short_filter_length': 3,                      
+                             'num_attention_heads': 32,                         
+                             'short_filter_bias': False,                        
+                             'mlp_init_method':                                 
+                             'torch.nn.init.zeros_',                            
+                             'mlp_output_init_method':                          
+                             'torch.nn.init.zeros_', 'eps': 1e-06,              
+                             'state_size': 16, 'rotary_emb_base':               
+                             10000, 'rotary_emb_scaling_factor':                
+                             128,                                               
+                             'use_interpolated_rotary_pos_emb':                 
+                             True, 'make_vocab_size_divisible_by':              
+                             8, 'inner_size_multiple_of': 16,                   
+                             'inner_mlp_size': 11264,                           
+                             'log_intermediate_values': False,                  
+                             'proj_groups': 1,                                  
+                             'hyena_filter_groups': 1,                          
+                             'column_split_hyena': False,                       
+                             'column_split': True, 'interleave':                
+                             True, 'evo2_style_activations': True,              
+                             'model_parallel_size': 1,                          
+                             'pipe_parallel_size': 1,                           
+                             'tie_embeddings': True,                            
+                             'mha_out_proj_bias': True,                         
+                             'hyena_out_proj_bias': True,                       
+                             'hyena_flip_x1x2': False,                          
+                             'qkv_proj_bias': False,                            
+                             'use_fp8_input_projections': False,                
+                             'max_seqlen': 1048576,                             
+                             'max_batch_size': 1, 'final_norm':                 
+                             True, 'use_flash_attn': True,                      
+                             'use_flash_rmsnorm': False,                        
+                             'use_flash_depthwise': False,                      
+                             'use_flashfft': False,                             
+                             'use_laughing_hyena': False,                       
+                             'inference_mode': True,                            
+                             'tokenizer_type':                                  
+                             'CharLevelTokenizer', 'prefill_style':             
+                             'fft', 'mlp_activation': 'gelu',                   
+                             'print_activations': False, 'Loader':              
+                             <class 'yaml.loader.FullLoader'>}                  
+                    INFO     StripedHyena - INFO - Initializing 32  model.py:678
+                             blocks...                                          
+                    INFO     StripedHyena - INFO - Distributing     model.py:685
+                             across 1 GPUs, approximately 32 layers             
+                             per GPU                                            
+
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=0 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 0: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=1 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 1: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=2 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 2: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=3 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 3: 205533184                             
+[1A  0%|          | 0/32 [00:00<?, ?it/s]
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=4 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 4: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=5 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 5: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=6 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 6: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=7 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 7: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=8 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 8: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=9 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 9: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=10 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 10: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=11 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 11: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=12 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 12: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=13 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 13: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=14 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 14: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=15 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 15: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=16 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 16: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=17 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 17: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=18 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 18: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=19 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 19: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=20 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 20: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=21 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 21: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=22 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 22: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=23 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 23: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=24 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 24: 205533184                            
+[1A 12%|█▎        | 4/32 [00:00<00:01, 19.78it/s]
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=25 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 25: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=26 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 26: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=27 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 27: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=28 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 28: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=29 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 29: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=30 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 30: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=31 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 31: 205533184                            
+[1A 78%|███████▊  | 25/32 [00:00<00:00, 97.91it/s]
+[1A100%|██████████| 32/32 [00:00<00:00, 93.58it/s]
+                    INFO     StripedHyena - INFO - Initialized      model.py:723
+                             model                                              
+                    INFO     vortex.model.utils - INFO - Loading     utils.py:92
+                             /__modal/volumes/vo-hDcqaXeUg5oSDhO3cxJ            
+                             Vb0/hf/hub/models--arcinstitute--evo2_7            
+                             b/snapshots/bda0089f92582d5baabf0f22d9f            
+                             c85f3588f6b58/evo2_7b.pt                           
+Extra keys in state_dict: {'blocks.20.projections._extra_state', 'blocks.8.projections._extra_state', 'blocks.9.mixer.mixer.filter.t', 'blocks.3.mixer.attn._extra_state', 'blocks.3.mixer.dense._extra_state', 'blocks.10.mixer.attn._extra_state', 'blocks.14.projections._extra_state', 'blocks.13.mixer.mixer.filter.t', 'blocks.21.projections._extra_state', 'blocks.13.projections._extra_state', 'blocks.22.projections._extra_state', 'blocks.18.projections._extra_state', 'blocks.20.mixer.mixer.filter.t', 'blocks.25.projections._extra_state', 'blocks.27.mixer.mixer.filter.t', 'blocks.30.mixer.mixer.filter.t', 'blocks.16.mixer.mixer.filter.t', 'blocks.23.mixer.mixer.filter.t', 'blocks.24.mixer.attn._extra_state', 'blocks.6.projections._extra_state', 'blocks.31.mixer.dense._extra_state', 'blocks.28.projections._extra_state', 'blocks.17.mixer.attn._extra_state', 'blocks.12.projections._extra_state', 'blocks.15.projections._extra_state', 'blocks.30.projections._extra_state', 'blocks.2.mixer.mixer.filter.t', 'blocks.31.mixer.attn._extra_state', 'blocks.2.projections._extra_state', 'blocks.10.mixer.dense._extra_state', 'blocks.17.mixer.dense._extra_state', 'blocks.11.projections._extra_state', 'blocks.29.projections._extra_state', 'blocks.0.projections._extra_state', 'blocks.16.projections._extra_state', 'blocks.7.projections._extra_state', 'blocks.26.projections._extra_state', 'blocks.5.projections._extra_state', 'blocks.27.projections._extra_state', 'blocks.6.mixer.mixer.filter.t', 'blocks.9.projections._extra_state', 'unembed.weight', 'blocks.1.projections._extra_state', 'blocks.19.projections._extra_state', 'blocks.24.mixer.dense._extra_state', 'blocks.23.projections._extra_state', 'blocks.4.projections._extra_state'}
+[12/14/26 08:17:39] INFO     StripedHyena - INFO - Adjusting Wqkv  model.py:1008
+                             for column split (permuting rows)                  
+  core                       n=817 left=0 mean=-1.3216296660753848 (3.42s, 1,634 tok)
+  w0                         n=817 left=0 mean=-1.2956221421163507 (0.21s, 1,634 tok)
+  w1                         n=817 left=0 mean=-1.3035403371405747 (0.21s, 1,634 tok)
+  w2                         n=817 left=0 mean=-1.1593808892040165 (0.21s, 1,634 tok)
+  sh0                        n=817 left=0 mean=-1.33538226583984 (0.21s, 1,634 tok)
+anolis_carolinensis    ctx=     0 core=-1.3216 win=-1.2528 gap_win=-0.0688 shuf=-1.3354 gap_shuf=+0.0138 [8,170 tok 4.3s]
+  core                       n=817 left=1000 mean=-1.317799314893007 (0.45s, 5,634 tok)
+  w0                         n=817 left=1000 mean=-1.284723062163978 (0.44s, 5,634 tok)
+  w1                         n=817 left=1000 mean=-1.2968378447479543 (0.45s, 5,634 tok)
+  w2                         n=817 left=1000 mean=-1.1037534665615005 (0.44s, 5,634 tok)
+  sh0                        n=817 left=1000 mean=-1.3319265635608897 (0.44s, 5,634 tok)
+anolis_carolinensis    ctx=  1000 core=-1.3178 win=-1.2284 gap_win=-0.0894 shuf=-1.3319 gap_shuf=+0.0141 [28,170 tok 2.2s]
+  core                       n=817 left=8192 mean=-1.3160064599432297 (2.08s, 34,402 tok)
+  w0                         n=817 left=8192 mean=-1.2812940150481105 (2.08s, 34,402 tok)
+  w1                         n=817 left=8192 mean=-1.2919461395194802 (2.08s, 34,402 tok)
+  w2                         n=817 left=8192 mean=-1.1016152655498341 (2.08s, 34,402 tok)
+anolis_carolinensis    ctx=  8192 core=-1.3160 win=-1.2250 gap_win=-0.0911 shuf=-1.3302 gap_shuf=+0.0142 [172,010 tok 10.4s]
+  sh0                        n=817 left=8192 mean=-1.3301690525422043 (2.08s, 34,402 tok)
+  core                       n=817 left=32768 mean=-1.3151108040548452 (10.8s, 132,706 tok)
+  w0                         n=817 left=32768 mean=-1.2791416423538908 (10.25s, 132,706 tok)
+  w1                         n=817 left=32768 mean=-1.2901936742491937 (10.28s, 132,706 tok)
+  w2                         n=817 left=32768 mean=-1.1012834172520325 (10.29s, 132,706 tok)
+anolis_carolinensis    ctx= 32768 core=-1.3151 win=-1.2235 gap_win=-0.0916 shuf=-1.3305 gap_shuf=+0.0154 [663,530 tok 51.9s]
+wrote /Users/oceanuszhang/zrs-evo2/results/ctx/ctxcurve.json
+  sh0                        n=817 left=32768 mean=-1.330536204532719 (10.3s, 132,706 tok)
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/oceanus315/main/ap-xGa6WUI1kmOvJ4aWm1ehGH

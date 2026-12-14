@@ -1,0 +1,80 @@
+{
+ "mus_musculus": {
+  "species": "Mus musculus",
+  "accession": "NC_000071.6",
+  "locus_start": 29194887,
+  "locus_end": 29435677,
+  "genomic_strand": "+",
+  "locus_len": 240791,
+  "core_start": 120000,
+  "core_len": 791,
+  "locus_gc": 0.413,
+  "left_context": 120000,
+  "right_context": 120000
+ },
+ "alligator_mississippiensis": {
+  "species": "Alligator mississippiensis",
+  "accession": "NC_081828.1",
+  "locus_start": 203161962,
+  "locus_end": 203402779,
+  "genomic_strand": "-",
+  "locus_len": 240818,
+  "core_start": 120000,
+  "core_len": 818,
+  "locus_gc": 0.4279,
+  "left_context": 120000,
+  "right_context": 120000
+ },
+ "anolis_carolinensis": {
+  "species": "Anolis carolinensis",
+  "accession": "NC_085846.1",
+  "locus_start": 108551432,
+  "locus_end": 108792248,
+  "genomic_strand": "-",
+  "locus_len": 240817,
+  "core_start": 120000,
+  "core_len": 817,
+  "locus_gc": 0.3941,
+  "left_context": 120000,
+  "right_context": 120000
+ },
+ "python_bivittatus": {
+  "species": "Python bivittatus",
+  "accession": "NW_028277088.1",
+  "locus_start": 8289583,
+  "locus_end": 8530397,
+  "genomic_strand": "+",
+  "locus_len": 240815,
+  "core_start": 120000,
+  "core_len": 815,
+  "locus_gc": 0.4031,
+  "left_context": 120000,
+  "right_context": 120000
+ },
+ "thamnophis_sirtalis": {
+  "species": "Thamnophis sirtalis",
+  "accession": "NW_028261384.1",
+  "locus_start": 12079173,
+  "locus_end": 12320394,
+  "genomic_strand": "+",
+  "locus_len": 241222,
+  "core_start": 120000,
+  "core_len": 1222,
+  "locus_gc": 0.3975,
+  "left_context": 120000,
+  "right_context": 120000
+ },
+ "notechis_scutatus": {
+  "species": "Notechis scutatus",
+  "accession": "NC_142025.1",
+  "locus_start": 9773934,
+  "locus_end": 10014857,
+  "genomic_strand": "+",
+  "locus_len": 240924,
+  "core_start": 120000,
+  "core_len": 924,
+  "locus_gc": 0.3982,
+  "left_context": 120000,
+  "right_context": 120000
+ }
+}

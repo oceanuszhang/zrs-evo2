@@ -1,0 +1,74 @@
+[
+ {
+  "species": "mus_musculus",
+  "limb": "limbed",
+  "n": 791,
+  "score": -1.3315,
+  "gc": 0.4058,
+  "rep3": 1.0,
+  "rep4": 0.9619,
+  "rep5": 0.6302,
+  "rep6": 0.2595,
+  "limb_ord": 0
+ },
+ {
+  "species": "alligator_mississippiensis",
+  "limb": "limbed",
+  "n": 818,
+  "score": -1.3258,
+  "gc": 0.3753,
+  "rep3": 0.9975,
+  "rep4": 0.9546,
+  "rep5": 0.64,
+  "rep6": 0.2645,
+  "limb_ord": 0
+ },
+ {
+  "species": "anolis_carolinensis",
+  "limb": "limbed",
+  "n": 817,
+  "score": -1.3221,
+  "gc": 0.377,
+  "rep3": 0.9926,
+  "rep4": 0.9558,
+  "rep5": 0.6322,
+  "rep6": 0.2685,
+  "limb_ord": 0
+ },
+ {
+  "species": "python_bivittatus",
+  "limb": "vestigial",
+  "n": 815,
+  "score": -1.328,
+  "gc": 0.3755,
+  "rep3": 0.9975,
+  "rep4": 0.9631,
+  "rep5": 0.6535,
+  "rep6": 0.2926,
+  "limb_ord": 1
+ },
+ {
+  "species": "thamnophis_sirtalis",
+  "limb": "limbless",
+  "n": 1222,
+  "score": -1.0634,
+  "gc": 0.3699,
+  "rep3": 0.9992,
+  "rep4": 0.9811,
+  "rep5": 0.7857,
+  "rep6": 0.4158,
+  "limb_ord": 2
+ },
+ {
+  "species": "notechis_scutatus",
+  "limb": "limbless",
+  "n": 924,
+  "score": -1.1944,
+  "gc": 0.3528,
+  "rep3": 0.9935,
+  "rep4": 0.9653,
+  "rep5": 0.6924,
+  "rep6": 0.2971,
+  "limb_ord": 2
+ }
+]

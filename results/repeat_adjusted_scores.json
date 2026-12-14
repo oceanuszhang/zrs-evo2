@@ -1,0 +1,59 @@
+[
+ {
+  "species": "mus_musculus",
+  "n": 791,
+  "copies": 0,
+  "at": [],
+  "all": -1.3315,
+  "ex": -1.3315,
+  "shift": 0.0
+ },
+ {
+  "species": "alligator_mississippiensis",
+  "n": 818,
+  "copies": 0,
+  "at": [],
+  "all": -1.3258,
+  "ex": -1.3258,
+  "shift": 0.0
+ },
+ {
+  "species": "anolis_carolinensis",
+  "n": 817,
+  "copies": 0,
+  "at": [],
+  "all": -1.3221,
+  "ex": -1.3221,
+  "shift": 0.0
+ },
+ {
+  "species": "python_bivittatus",
+  "n": 815,
+  "copies": 0,
+  "at": [],
+  "all": -1.328,
+  "ex": -1.328,
+  "shift": 0.0
+ },
+ {
+  "species": "thamnophis_sirtalis",
+  "n": 1222,
+  "copies": 2,
+  "at": [
+   903,
+   921
+  ],
+  "all": -1.0634,
+  "ex": -1.0817,
+  "shift": -0.0183
+ },
+ {
+  "species": "notechis_scutatus",
+  "n": 924,
+  "copies": 0,
+  "at": [],
+  "all": -1.1944,
+  "ex": -1.1944,
+  "shift": 0.0
+ }
+]

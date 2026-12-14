@@ -1,0 +1,7 @@
+species,limb,n,score,gc,rep3,rep4,rep5,rep6,limb_ord
+mus_musculus,limbed,791,-1.3315,0.4058,1.0,0.9619,0.6302,0.2595,0
+alligator_mississippiensis,limbed,818,-1.3258,0.3753,0.9975,0.9546,0.64,0.2645,0
+anolis_carolinensis,limbed,817,-1.3221,0.377,0.9926,0.9558,0.6322,0.2685,0
+python_bivittatus,vestigial,815,-1.328,0.3755,0.9975,0.9631,0.6535,0.2926,1
+thamnophis_sirtalis,limbless,1222,-1.0634,0.3699,0.9992,0.9811,0.7857,0.4158,2
+notechis_scutatus,limbless,924,-1.1944,0.3528,0.9935,0.9653,0.6924,0.2971,2

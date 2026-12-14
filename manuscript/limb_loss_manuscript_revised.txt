@@ -5,10 +5,16 @@ QSB 253 - Evo-Devo, Fall 2026
 Dr. Amemiya
 
 [REVISED DRAFT. Section 7 gives full computational methods, accessions, and data
-and code availability. The pilot described in Section 5 has now been run end to
-end. Its result is negative and is reported as such: the scoring metric fails a
-within-species control, so the biological hypothesis remains untested. A list of
-substantive corrections made to the previous draft appears at the end.]
+and code availability. The pilot in Section 5 was run end to end and then
+subjected to three purpose-built controls - contextual construct validity, in
+silico saturation mutagenesis, and ancestralization against matched nulls. The
+result is negative and is reported as such: the scoring metric fails all three
+controls, and the two "strongest" snake signals trace to non-orthologous
+sequence in the retrieved intervals, so the biological hypothesis remains
+untested. Five figures (results/figures/, legends before the references) plot
+nothing but the CSVs in results/, and their layout is machine-checked by
+analysis/qa_figures.py. Substantive corrections to the previous draft are
+listed at the end.]
 
 
 1. INTRODUCTION
@@ -133,16 +139,25 @@ a pleiotropic gene's function everywhere else.
 3.4 The 17-bp deletion and the reversibility problem
 
 Kvon et al. also identified the specific lesion that matters most. A 17-bp
-deletion is present in all snakes examined and absent from all limbed vertebrates
-and fishes examined; it removes a conserved ETS1 binding motif (E1), and
-additional ETS motifs (E0, E4) are lost across snakes. Restoring those 17 bp to
-the python ZRS - a partially "resurrected" ancestral allele - reinstated full
-enhancer activity in the posterior limb bud, and a knock-in of the resurrected
-allele at the endogenous mouse locus rescued normal limb development in vivo.
+deletion is the only sequence they found deleted in all snakes examined and
+present in all examined limbed vertebrates and fishes; it removes the 3' part of a
+conserved ETS binding motif (E1). Beyond it, all examined snakes have lost both the
+E0 and E1 ETS motifs, the rattlesnake has additionally lost E4, and the cobra has
+lost E2, and ETS and homeodomain sites lose their extra evolutionary constraint
+specifically in snake lineages (Kvon et al., 2016, Table S5). Reintroducing those
+17 bp into the python enhancer was sufficient to reinstate full enhancer activity
+in the posterior mesenchyme of the E11.5 mouse limb bud, and CRISPR/Cas9 knock-in
+of the resulting partially ancestral allele at the endogenous mouse locus gave mice
+with normal limbs.
 
-This result cuts against the simplest reading of Dollo's Law. At the level of the
-ZRS, the lesion is not merely reversible in principle but was reversed
-experimentally by restoring 17 base pairs. Any claim that snake limblessness is
+At the level of the ZRS, therefore, the lesion is not merely reversible in
+principle but was reversed experimentally by restoring 17 base pairs. Two
+qualifications keep that from meaning "E1 is the limb switch". Loss of E1 on its own
+does not switch the element off: it is not sufficient to alter limb-bud expression
+in mouse (Lettice et al., 2012), and the boa ZRS is active despite having lost both
+E0 and E1 (Kvon et al., 2016). The 17 bp matter as the largest single step in a
+cumulative, progressive loss of function across the whole element, not as one
+deleted word that ends the sentence. Any claim that snake limblessness is
 irreversible therefore cannot rest on the ZRS alone; it has to rest on the state
 of the rest of the limb network - which is exactly what is unknown, and what
 Section 5 proposes to test.
@@ -229,8 +244,8 @@ score mutant against wild-type proteins. The score is a proxy for regulatory
 integrity, not a prediction of expression level, and the proposal below treats it
 as a screening statistic to be validated, not as evidence on its own.
 
-Pilot study (built; scoring pending). As a feasibility test, the ZRS itself was
-retrieved and prepared for scoring across a limb-loss gradient:
+Pilot study (built, scored, and controlled). As a feasibility test, the ZRS itself
+was retrieved and prepared for scoring across a limb-loss gradient:
 
   Mus musculus (reference, full limbs)
   Alligator mississippiensis (archosaur outgroup, full limbs)
@@ -292,54 +307,160 @@ integrity, the functional mouse enhancer would have to outscore its own neutral
 flanks. It does not. The metric therefore lacks construct validity for this task,
 and this conclusion does not depend on anything about snakes.
 
-The elevated snake scores have a mundane explanation. Inspecting per-position
-scores, the Thamnophis signal is driven by a localized tandem repeat within the
-recovered interval (GGGGAGGGATTATTTT, repeated directly), where the model
-predicts the second copy almost perfectly. An autoregressive model assigns high
-likelihood to repetitive sequence because repetition is predictable, not because
-it is functional. Repetitiveness and regulatory integrity are different
-properties, and mean log-likelihood cannot distinguish them. The two highest
-scorers are also the two sequences with the weakest retrieval support
-(Thamnophis chained from three HSPs across 1,222 bp; Notechis at 48% query
-coverage), so part of the spread may additionally reflect non-homologous sequence
-in the compared intervals.
+The elevated snake scores are largely a retrieval artifact, and the explanation
+first offered here - a tandem repeat inside the Thamnophis core - accounts for
+almost none of it. Masking both copies of GGGGAGGGATTATTTT (positions 903 and 921 of
+the 1,222-bp recovered interval) removes 0.019 of that interval's 0.323 nats of
+excess above the uniform baseline, i.e. 6% (analysis/thamnophis_artifact_check.py,
+output in results/thamnophis_artifact.txt). What does the work is that the interval
+is not orthologous throughout. Aligning each snake core back to the python core,
+795 of the 1,222 Thamnophis bases (65%) are homologous and score -1.283, while the
+427 bases that do not align score -0.655 and carry 79% of the interval's total
+likelihood excess; in Notechis, 190 non-homologous bases out of 924 carry 54% of the
+excess. The two "best-scoring ZRSs" are the two intervals containing the most
+sequence that is not the ZRS. An autoregressive model assigns high likelihood to
+that sequence because it is locally repetitive and snake-typical, not because it is
+an enhancer, and the two species concerned are also the two with the weakest
+retrieval support (Thamnophis chained from three HSPs across 1,222 bp; Notechis at
+48% query coverage).
 
-A further limitation is that these sequences were scored in isolation, at 0.8-2.2
-kb, whereas Evo 2 was trained at 8 kb to 1 Mb context. Scoring an enhancer
-stripped of its genomic context may remove exactly the long-range information the
-model relies on. Per-position scores do not improve as context accumulates within
-these fragments, so context starvation does not by itself explain the near-chance
-performance, but it remains a confound that a stronger design would eliminate by
-scoring the element in situ within a megabase window.
+That this is locus composition rather than regulatory state is visible in the
+correlation structure across all six species (Fig. 4). Score rises with the
+fraction of repeated 5-mers, but that relationship is a between-group artifact:
+the cross-species correlation between repeat fraction and score (r = +0.98)
+collapses to r = -0.06 within the four non-limbless species. GC behaves
+differently - its negative association with score holds within those species
+too, r = -0.51 across all six and r = -0.76 within them - so what survives is
+the generic compositional effect, not anything specific to limb loss. With
+n = 4 the within-group values are suggestive at best, and that is the point:
+limb state, repeat content and genome composition are collinear in a
+six-species design, so scoring six sequences cannot separate them.
 
-Taken together, the pilot does not test the hypothesis; it tests the instrument,
-and the instrument fails. Mean per-base log-likelihood from Evo 2 7B, applied to
-isolated orthologous enhancer sequences, does not distinguish a functional
-enhancer from neutral DNA at the same locus in the same genome. Any extension to
-the full limb GRN (Section 5, Extension) must therefore either validate a
-different statistic against positive and negative controls before use - for
-example, likelihood in genomic context, embedding-based classification trained on
-known active and inactive elements, or in-silico mutagenesis relative to the
-element's own ancestral reconstruction - or abandon the foundation-model approach
-for this question in favor of established comparative-genomic methods such as
-phyloP or phastCons constraint scoring, which are built for precisely this
-inference and have known null distributions.
+Context - the one objection with real force behind it - does not rescue the metric
+either. These sequences were scored in isolation at 0.8-2.2 kb, whereas Evo 2 was
+trained at 8 kb to 1 Mb, so the near-chance performance could in principle have been
+context starvation. To settle it, 240 kb loci were built for all six species
+(120 kb on each side of the recovered core; data/build_loci.py) and the model run
+once per locus at single-nucleotide resolution on both strands, so that every
+comparison below is made inside the element's own genomic neighborhood.
 
-This is a negative result about method, not about biology. It leaves the
+Three controls, designed to give the metric every chance to work. Each was run on
+the contextual pass just described; all values appear in results/controls.md and
+each figure's numbers are printed there too.
+
+Control A - construct validity in genomic context (Fig. 1, Fig. 5). For each species
+the core was compared with (i) 20 length- and GC-matched windows spread evenly across
+the same 240 kb locus (outside the element and at least 9 kb from either locus end),
+and (ii) the core's own dinucleotide shuffle, each scored with 0 bp, 1 kb and 8 kb of
+left context. The validated core is scored below that GC-matched random DNA from its
+own locus in 6/6 species at 1 kb and at 8 kb (mean -0.158 nats/bp at 8 kb; mouse
+-0.357, python -0.203, Anolis -0.174, Notechis -0.114, alligator -0.099, Thamnophis
+-0.002) and in 5/6 at 0 bp, the exception being the inflated Thamnophis interval
+(+0.013). Context does not rescue the element: across the four species whose
+intervals are orthologous throughout, the core's own score moves by at most 0.007
+nats/bp between 0 and 8 kb of left context while its surrounding background becomes
+steadily more predictable, so the gap widens rather than closes. Against the shuffle
+control the margin in those same four species is only +0.007 to +0.019 nats/bp - one
+to two orders of magnitude smaller than the effect the statistic is supposed to
+measure - and the only large margins (+0.145, +0.304) belong again to the two
+limbless snakes, where shuffling destroys the repetitiveness the model is responding
+to. Within the locus itself (Fig. 5, results/locus_landscape.csv) the core sits at the
+5.6th to 13.7th percentile of 200 bp windows in mouse, alligator, Anolis and python
+and at the 46.8th and 57.9th in Notechis and Thamnophis; it is an ordinary, mildly
+unlikely piece of its neighbourhood and never an outlier the model flags. Context
+starvation is therefore excluded as the explanation for the near-chance performance.
+
+Control B - in silico saturation mutagenesis of the element (Fig. 2). Each core was
+tiled with non-overlapping 20 bp blocks (27-28 blocks per species after reserving 12
+for controls), and every block was mutated in place by permuting its own bases -
+identical mononucleotide composition, local syntax destroyed - with the effect taken
+as the paired change in log-likelihood over the block plus 40 bp on each side, at
+8 kb of left context. If likelihood indexed regulatory integrity, the block carrying
+E1 should be a sensitivity peak. It is not one in any of the four species whose site
+places confidently: the E1 block ranks 22/27 in mouse, 22/28 in Anolis, 17/28 in
+alligator and 21/28 in python (1 = most damaging), with z = +0.99, +0.76, -0.00 and
++0.65 against the 12 blocks mutated identically but placed away from the mapped site.
+The mean over all blocks is -0.013 to -0.024 nats/bp, so an arbitrary 20 bp of this
+element is worth as much to the model as its ETS site. The reading is two-sided and
+should stay two-sided: the metric has no motif-level resolution, but E1 is also not
+individually essential in vivo (Section 3.4), so a flat mutagenesis profile is
+evidence about the tool, not about snake limb evolution.
+
+Control C - ancestralization against composition- and position-matched nulls
+(Fig. 3). The reversal experiment is the one Kvon et al. validated in vivo, so it was
+reproduced in silico, and the placement of the ancestral block was audited before any
+score was read. Donor = Anolis 17-mer CAAGGAAGTTACCTCAG. In python it is missing as a
+single contiguous run across 14 of the 17 donor alignment columns with the conserved
+16 bp 5' flank anchoring 2 bp from the mapped site, so that gap is placed
+confidently; the block is present at 15/17 columns in mouse and 16/17 in alligator.
+The corresponding sites in Thamnophis and Notechis fail the audit (gap runs of 7/17
+and 0/17 columns; in Thamnophis the flank anchor lands 286 bp from the alignment's
+gap, on the other copy of a tandem duplication, and in Notechis there is no
+contiguous gap to place at all), which is itself evidence that those two retrievals
+are not the orthologous element; their constructs were scored, are retained in
+results/ctx/edits2.json, and are excluded from the analysis.
+
+Inserting the Anolis 17-mer at the python gap raises the local likelihood by
++0.0126 nats/bp, z = +1.89 against 12 position-matched insertions of the same block
+elsewhere in the same element. Stated alone that would look like resurrection. It is
+not: a dinucleotide-shuffled copy with identical composition at the same site gives
++0.0119 (z = +1.80) and the reverse complement gives +0.0153 (z = +2.24). The true
+ancestral piece sits 0.35 null SD behind its own scrambled controls, so what the
+model prices is 17 bp of the right base composition inserted into a GC-poor
+neighbourhood, not restored regulatory information.
+
+Deleting the recipient bases that align to the donor block where it is intact (15 bp
+in mouse, 16 in alligator, 17 in Anolis) separates from its nulls in one species of
+three: mouse -0.0131 (z = -2.27), Anolis -0.0186 (z = -0.72), alligator -0.0075
+(z = -0.52), against 11 position-matched deletions in mouse and 12 in the other two.
+With three tests, nulls of n = 11-12, and no correction for multiplicity, a single
+nominal 2.3 SD hit that does not replicate in the two other species carrying the site
+is not a signal - and it points the opposite way from Control B on the same mouse
+sequence, where the corresponding block was unremarkable (z = +0.99).
+
+Taken together, the pilot did not test the hypothesis; it audited the instrument, and
+the instrument failed every audit that could be run on it. Mean per-base
+log-likelihood from Evo 2 7B (i) ranks a validated enhancer core below GC-matched
+random DNA from its own locus in 6/6 species at 1 kb and at 8 kb of context, and in
+5/6 at 0 bp (the exception being the non-orthologous Thamnophis interval); (ii) is
+not locally sensitive to the binding site whose deletion is shared by all snakes;
+(iii) cannot tell the ancestral 17 bp from a shuffled copy of itself; and (iv) pays
+most for precisely the two intervals that contain the most non-orthologous sequence.
+None of these failures is specific to snakes or to this locus, and none is fixed by
+scoring more species.
+
+This is not a claim that genomic foundation models carry no regulatory information.
+Evo 2's published variant-effect results come from supervised fine-tuning on
+base-pair-resolution experimental tracks, not from raw likelihood (Nguyen et al.,
+2026), and the gap this pilot exposes is exactly the gap between a sequence model's
+predictive likelihood and a functional readout. What the pilot does establish is the
+control battery any such statistic must pass on the ZRS before being trusted on
+elements nobody has assayed: core against GC-matched locus background, core against
+dinucleotide shuffle, mutagenesis against position-matched blocks, and ancestral
+insertion against composition- and position-matched nulls. Until that battery is
+passed, the extension to the full limb GRN should either use a supervised readout or
+return to comparative-genomic constraint methods such as phyloP and phastCons, which
+have known null distributions and are built for precisely this inference.
+
+This remains a negative result about method, not about biology. It leaves the
 biological hypothesis in Section 5 untested.
 
-Controls and confounds. The central threat to this design is that snake genomes
-differ from lizard and mouse genomes in base composition, repeat content, and
-overall divergence from the model's training distribution. A lower score for a
-snake ZRS could therefore reflect how snake-like the sequence is rather than how
-degraded the enhancer is. The pilot does not yet resolve this, and any extension
-must include: (i) a background set of non-limb conserved noncoding elements from
-the same genomes, so that each species' ZRS score can be expressed relative to
-its own genomic baseline; (ii) length-matched flanking neutral sequence from the
-same locus, retrieved here alongside each core for exactly this purpose; and
-(iii) a positive control set of enhancers that remain under selection in snakes.
-Without these, a monotonic gradient across the phylogeny is uninterpretable,
-because divergence time alone would produce one.
+Controls and confounds, and what is still missing. The central threat to this design
+is that snake genomes differ from lizard and mouse genomes in base composition,
+repeat content, and overall divergence from the model's training distribution. A
+lower score for a snake ZRS could therefore reflect how snake-like the sequence is
+rather than how degraded the enhancer is. Two of the three controls this demands are
+now in place: each species' element is expressed relative to its own genomic
+background (20 GC-matched windows spread across the same 240 kb locus, Control A),
+and length-matched flanking sequence
+from the same locus was retrieved alongside every core from the start. What remains
+unbuilt is the third: a background set of non-limb conserved noncoding elements from
+the same genomes, and a positive control set of enhancers known to remain under
+selection in snakes. Those would be needed to make any future gradient meaningful,
+because divergence time alone would produce a monotonic one across this species set -
+and because, as Control A shows, the null hypothesis this design was built to reject
+(the functional element above its own background) is rejected even for the mouse
+element that is known to work.
 
 Extension to the full network.
   1. Build a limb enhancer catalog from published ATAC-seq and H3K27ac ChIP-seq
@@ -403,7 +524,8 @@ ZRS orthologs were retrieved by locus-anchored alignment rather than from a
 whole-genome alignment. The mouse ZRS (GRCm38/mm10, NC_000071.6:29,314,718-
 29,316,469) was used as the reference element. For each target species, the LMBR1
 gene record was located in NCBI Gene by symbol and taxon ID, and the annotated
-gene span plus 50 kb of flanking sequence was retrieved from NCBI Nucleotide via
+gene span plus 120 kb of flanking sequence on each side (data/build_loci.py,
+CTX = 120,000) was retrieved from NCBI Nucleotide via
 Entrez E-utilities (Biopython 1.88). The mouse ZRS was aligned to each locus with
 blastn (BLAST+ 2.17.0+, task blastn, E-value threshold 1e-5). High-scoring
 segment pairs on the strand of the best-scoring hit and within 3 kb of it were
@@ -462,6 +584,102 @@ and the two strand means are averaged. Per-position scores are retained in
 forward coordinates for both strands so that low-scoring positions can be
 compared against the transcription factor motifs reported by Kvon et al. (2016).
 
+7.2.1 Genomic context and locus construction
+
+Because the v1 pilot scored isolated elements, the controls below were run on
+240 kb loci. For each species the LMBR1 region containing the recovered core was
+retrieved from the same assembly and accession as in Section 7.1, and written as
+core + 120,000 bp of upstream and 120,000 bp of downstream sequence, in the
+orientation of the mouse ZRS (data/build_loci.py; locus lengths 240,791-241,222 bp,
+GC 0.394-0.428, core starting at offset 120,000 in all six). Each locus was scored in
+a single pass per strand on Modal with Evo 2 7B (modal_ctx.py::locus; ~676 tokens/s on
+A100-40GB including checkpoint load), giving per-base arrays of log p(x_i | x_<i)
+stored under results/ctx/locus_<species>.npz. Those arrays are the input to the
+within-locus landscape (Fig. 5, analysis/landscape_stats.py). The three controls
+below are separate scored passes: each construct is handed to modal_ctx.py::win with
+a stated left context and scored on both strands, so a construct's score is its own
+inference run rather than a slice of the locus arrays.
+
+Control A varies left context explicitly rather than taking it as given. The core, 20
+background windows, and four dinucleotide shuffles of the core were each scored at
+0 bp, 1,000 bp and 8,192 bp of left context (modal_ctx.py::ctxcurve; the shuffle
+figure quoted throughout is the mean over the four, whose SD is <= 0.004 nats/bp).
+Background windows are the same length as the species' core, N-free, matched to its GC
+content within 0.01 (relaxed to 0.03 for any species where no set of 20 could
+otherwise be found), spread evenly across the locus by a fixed stride, and kept
+outside the element and at least max(context) + 1,000 bp from either locus end so that
+every window is scored with as much context as the core has (modal_ctx.py::windows).
+
+7.2.2 Control constructs and the site-placement audit
+
+Control B is a block in-silico mutagenesis in which each mutation preserves base
+composition. The element is tiled by non-overlapping 20 bp blocks; at each start
+position the block's 20 bases are permuted in place (scramble_block), which leaves the
+mononucleotide composition of the element untouched while destroying its local syntax.
+The effect of a block is the paired change in mean log-likelihood over
+[start - 40, start + 60) between mutant and reference, scored with 8,192 bp of left
+context. Twelve blocks that do not overlap the mapped E1 site, mutated identically,
+form the null set; the remaining 27-28 blocks are the sensitivity map, and the two
+blocks overlapping E1 are averaged into one site statistic (modal_ctx.py::ism).
+Composition-preserving permutation is used rather than deletion because a deletion
+changes local GC and would confound syntax with composition, which is the confound
+Control A shows to be dominant here.
+
+Control C requires knowing where the ancestral 17 bp used to be. The donor block
+(CAAGGAAGTTACCTCAG, taken from the Anolis core at offset 593) was projected onto each
+recipient core with a global pairwise alignment (Biopython PairwiseAligner; match +2,
+mismatch -3, gap open -8, gap extend -1, no end-gap penalty) between the two retrieved
+cores. A placement was accepted as confident only if (a) the recipient gaps across the
+17 donor columns formed a single contiguous run of at least 12 of them, and (b) the
+conserved 16 bp 5' flank of the donor site, located independently by best-match scan
+(<= 4 mismatches, matches clustered within 25 bp), landed within 25 bp of the position
+the alignment implied. For the three species where the site is present, the accepted
+criterion is instead that at least 10 of 17 donor columns align in the recipient. On
+those terms python passes (gaps in 14 of 17 columns as one run; flank anchor 2 bp from
+the alignment's gap, 2/16 mismatches, 1 cluster), mouse and alligator are accepted as
+intact sites (15/17 and 16/17 columns aligned), and Thamnophis (gap run 7/17; flank
+anchor 286 bp away from the implied site, 6/16 mismatches, 5 clusters) and Notechis
+(gap run 0/17; 4 clusters) are rejected and excluded from interpretation
+(data/map_e1.py; per-site audit table in results/controls.md, Section C0). Insertion
+nulls place the same block at 12 sites spread across the recipient core outside the
+mapped site; deletion nulls remove the aligned span at 11 sites in mouse and 12 in
+Anolis and alligator. Piece-level controls are a dinucleotide shuffle (matched
+mononucleotide and dinucleotide composition) and the reverse complement.
+
+7.2.3 Statistics
+
+Effects are reported in nats/base. z values are (observed - mean of the matched null
+set) / sample SD of that null set, so each z is calibrated to the sensitivity of its own
+sequence at its own locus rather than to any cross-species scale; n = 11-12 for the
+Control C nulls and 18-25 blocks for the Control B nulls. No multiplicity correction
+is applied, and none of the claims below rests on a nominal p-value: the conclusions
+are that effects are absent or indistinguishable from matched controls, which a
+correction cannot rescue. Percentiles in Fig. 5 are computed over non-overlapping
+200 bp windows tiling the full scored locus (analysis/landscape_stats.py;
+results/locus_landscape.csv). One ambiguous base per locus (the terminal N of the
+retrieved region) is excluded from means; this affects 1 of ~240,800 bases.
+
+7.2.4 Figures
+
+Figures are drawn by analysis/plot_controls.py (matplotlib 3.11.2, Agg backend,
+200 dpi) into results/figures/, and read only the CSV/JSON files under results/ -
+no figure carries a number that is not in those files. Fig. 4 encodes species in
+the marker and limb state in the colour, both read off one shared legend, because
+six species whose cores fall within 0.02 nats/bp of each other cannot be labelled
+at their points without the labels overlapping; the other figures label points
+directly, where their panels have room.
+
+Layout is checked programmatically rather than by eye. analysis/qa_figures.py
+re-renders each figure with savefig disabled, takes the display bounding box of
+every drawn string (titles, subtitle, axis labels, ticks, in-panel annotations,
+legends) from the Agg renderer after the final tight_layout, and exits nonzero if
+any two overlap by more than 2 px or if the figure subtitle intrudes into the
+topmost panel. The five figures pass with 0 overlaps among 163 text objects. The
+gate is checked against its own failure modes: re-running it with the header
+reservation disabled recovers 15 overlaps, and with the edge-tick trim disabled 4
+- the two defect classes it exists to catch (a subtitle landing on tick numbers,
+and an axis-edge tick label colliding with its neighbour's).
+
 7.3 Compute environment
 
 Retrieval and figure generation run locally (Python 3.11.9; Biopython 1.88,
@@ -519,6 +737,70 @@ revision. All scientific claims, interpretations, and the research proposal in
 Section 5 are the author's own, and all cited results were verified against the
 original publications. Course policy on permitted tool use should be confirmed
 before submission.
+
+
+FIGURE LEGENDS
+
+Files are under results/figures/. Every number plotted is read from the CSV named
+at the end of each legend, and the panels are drawn by analysis/plot_controls.py.
+Species order in all multi-species panels is mouse, alligator, Anolis, python,
+Thamnophis, Notechis; colour encodes limb state throughout (teal = limbed,
+orange = reduced/limbless, red = limbless).
+
+Fig. 1 - Construct validity: the validated core is not special to the model.
+(a) Per-species mean per-base log-prob of the ZRS core (filled circles) against
+the mean of 20 length- and GC-matched 1 kb windows drawn from the same 240 kb
+locus (open circles with ±1 SD bars), both scored with 8 kb of left context; the
+bold number beside each core is core minus background in nats/bp. (b) The same
+difference at 0 bp, 1 kb and 8 kb of left context per species, bands = ±1 SE of
+the background mean. The core is below its own locus background in 5/6 species at
+0 bp and 6/6 at 1 kb and 8 kb.
+    (results/controls_A_construct_validity.csv)
+
+Fig. 2 - Saturation mutagenesis: the E1 ETS block is not a sensitivity peak. Each
+core was tiled with non-overlapping 20 bp blocks, 11-12 of them placed away from
+the mapped ETS site as controls, and every block permuted in place (composition
+preserved). (a) The E1 block's effect standardised against its own control set
+(z), with the control mean (bar), ±1 SD (line) and most extreme control
+(triangle). (b) The same effects raw, with the block's rank among all 27-28
+blocks printed at right. Positive z would mean the ETS site is unusually
+important to the model; the four species whose site places confidently sit at
+z = +0.99, +0.76, -0.00, +0.65 and rank 17-22 of 27-28.
+    (results/controls_B_ism_sensitivity.csv)
+
+Fig. 3 - In-silico resurrection against matched nulls. (a) The Anolis 17-mer
+inserted at the mapped python gap: the true block, a dinucleotide-shuffled block
+of identical composition, and the reverse complement, each with z against 12
+position-matched insertions (grey band = ±1 SD of those, bar = their mean).
+(b) The same block deleted where it is still present (mouse, alligator, Anolis)
+against 11-12 position-matched deletions. The true ancestral piece is
+indistinguishable from its own scrambled controls.
+    (results/controls_C_resurrection.csv)
+
+Fig. 4 - What the snake "signal" is: k-mer repetitiveness and base composition,
+not limb status. Core mean log-prob from the isolated-sequence pass - the
+first-pass per-token scores, taken without genomic context
+(results/score_vs_complexity.csv) - plotted against the fraction of 5-mers
+occurring more than once (left) and against GC fraction (right); six species,
+marker = species, colour = limb state, dashed line = OLS across the six
+points, panel titles give Pearson r over all six. Across all six, r = +0.98
+for repeat fraction, which falls to r = -0.06 within the four non-limbless
+species; GC keeps its negative association within those species (r = -0.51
+across all six, r = -0.76 within), so what survives is the generic
+compositional effect rather than anything limb-specific. With n = 4 the
+within-group values are suggestive at best, which is the point: the
+between-group ordering is confounded with locus composition and cannot be
+read as regulatory state.
+    (results/score_vs_complexity.csv, results/score_vs_composition.csv)
+
+Fig. 5 - Inside the 240 kb locus, the core is ordinary sequence. Per-species
+tracks of 200 bp smoothed mean per-base log-prob (forward and reverse-strand
+passes averaged) over ±42 kb around the core; shaded block = the ZRS core, dotted
+line and grey band = locus median ±1 SD, and the annotation gives core mean,
+locus median and their difference. In mouse, alligator, Anolis and python the
+core sits at the 5.6th-13.7th percentile of the locus's own 200 bp windows -
+mildly unlikely, not flagged.
+    (results/locus_landscape.csv)
 
 
 REFERENCES
@@ -642,5 +924,37 @@ REVISION NOTES (corrections to the previous draft)
 
 13. Section 5 now reports two findings from the retrieval stage: independent
     recovery of the 17-bp deletion in the python ZRS, and failure to recover a
-    ZRS core from the current corn snake reference assembly. No Evo 2 results are
-    included, because scoring has not been run.
+    ZRS core from the current corn snake reference assembly. At that revision no
+    Evo 2 results were included, because scoring had not been run; the scored
+    controls were added in revision 14 and the sentence above now stands only as
+    the state of the draft at that point.
+
+14. Section 5 now reports the scored Evo 2 runs, and the results are negative.
+    Run A (construct validity), Run B (in-silico saturation mutagenesis of the
+    E1 ETS block) and Run C (in-silico resurrection against matched nulls) are
+    written up as Results, with the locus-level landscape and the complexity/
+    composition diagnostics. The conclusion is that the metric failed its own
+    controls, so the limb-loss hypothesis is untested rather than rejected - the
+    draft must not be read as "Evo 2 says snake ZRSs are degraded".
+
+15. Added Section 7.2.4 (figures, and the programmatic layout gate
+    analysis/qa_figures.py), a Figure Legends block, and the five PNGs under
+    results/figures/. Fig. 4 was rebuilt to encode species in the marker and limb
+    state in the colour: six points spanning 0.02 nats/bp cannot be labelled in
+    place without collisions, and the first version's labels were overlapping.
+
+16. One overclaim was corrected in place: the summary asserted the core ranked
+    below GC-matched local background "in 6/6 species at 0, 1 kb and 8 kb of
+    context". At 0 bp it is 5/6 - Thamnophis is the exception (+0.013 nats/bp) -
+    and that species is scored on a non-orthologous interval, so the exception is
+    not a result. The text now states 6/6 at 1 kb and 8 kb and 5/6 at 0 bp.
+
+17. The Fig. 4 confound analysis misreported one correlation. It said GC
+    "flips sign" within the four non-limbless species; recomputed from
+    results/score_vs_complexity.csv, GC runs r = -0.51 across all six and
+    r = -0.76 within them - the same sign, stronger - while the repeat-5
+    correlation is the one that collapses, +0.98 to -0.06. Section 5 and the
+    Fig. 4 legend now state the two separately, flag that n = 4 makes either
+    within-group value suggestive at best, and name the scoring pass the
+    figure uses (isolated sequence, no genomic context), which the earlier
+    version left implicit.

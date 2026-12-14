@@ -1,0 +1,23 @@
+=== thamnophis_sirtalis  (orthology reference: python_bivittatus) ===
+core mean -1.0634 | baseline -1.3863 | own flanks -0.9873 | core-flanks -0.0761
+excess above baseline = +0.3229 nats over 1222 bp
+1) mask GGGGAGGGATTATTTT x2 at [903, 921]: core mean -> -1.0825 (-0.0190 nats = 6% of the excess)
+
+2) split by alignment to python_bivittatus core: 795/1222 bp (65%) orthologous
+     orthologous bases       : mean -1.2826 (n=795), excess +0.1037
+     non-homologous bases    : mean -0.6554 (n=427), excess +0.7309
+     -> 79% of the interval's total likelihood excess sits in non-orthologous bases
+
+=== notechis_scutatus  (orthology reference: python_bivittatus) ===
+core mean -1.1944 | baseline -1.3863 | own flanks -1.2551 | core-flanks +0.0607
+excess above baseline = +0.1919 nats over 924 bp
+1) GGGGAGGGATTATTTT: absent
+2) split by alignment to python_bivittatus core: 734/924 bp (79%) orthologous
+     orthologous bases       : mean -1.2761 (n=734), excess +0.1102
+     non-homologous bases    : mean -0.8790 (n=190), excess +0.5073
+     -> 54% of the interval's total likelihood excess sits in non-orthologous bases
+
+Reference rows (same statistics, for comparison):
+  mus_musculus                 core -1.3315 | own flanks -1.3136 | core-flanks -0.0179
+  anolis_carolinensis          core -1.3221 | own flanks -1.3099 | core-flanks -0.0122
+  python_bivittatus            core -1.3280 | own flanks -1.2966 | core-flanks -0.0314

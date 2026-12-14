@@ -1,0 +1,7 @@
+species,locus,core_len,nan,core_mean,locus_mean,locus_sd,core_pct_within_locus,core_window_rank,z_in_windows
+alligator_mississippiensis,240818,818,1,-1.3266,-1.1171,0.2637,8.6,1089/1204,-0.8
+anolis_carolinensis,240817,817,1,-1.3151,-1.0279,0.3288,13.7,858/1204,-0.87
+mus_musculus,240791,791,1,-1.3323,-0.9693,0.3683,5.6,948/1203,-0.99
+notechis_scutatus,240924,924,1,-1.17,-1.0189,0.3137,46.8,840/1204,-0.48
+python_bivittatus,240815,815,1,-1.3231,-1.1331,0.2616,13.5,818/1204,-0.73
+thamnophis_sirtalis,241222,1222,1,-1.0231,-1.0081,0.3149,57.9,1011/1206,-0.05

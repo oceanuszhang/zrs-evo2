@@ -1,0 +1,745 @@
+### ISM
+✓ Initialized. View run at 
+https://modal.com/apps/oceanus315/main/ap-6MXz5WKVUALXvXoZrD6dai
+✓ Created objects.
+├── ✓ Uploaded /Users/oceanuszhang/zrs-evo2/modal_ctx.py
+├── ✓ Created Function download_weights.
+└── ✓ Created Function CtxScorer.*.
+[12/14/26 08:55:58] INFO     httpx2 - INFO - HTTP Request: GET   _client.py:1085
+                             https://huggingface.co/api/models/a                
+                             rcinstitute/evo2_7b/revision/main                  
+                             "HTTP/1.1 200 OK"                                  
+
+[1AFetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+[1AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 694.28it/s]
+Found complete file in repo: evo2_7b.pt
+/usr/local/lib/python3.11/site-packages/evo2/models.py:294: UserWarning: Transformer Engine not installed. Falling back to bf16 projections (use_fp8_input_projections=False).
+  warnings.warn(
+                    INFO     StripedHyena - INFO - Initializing     model.py:645
+                             StripedHyena with config:                          
+                             {'model_name': 'shc-evo2-7b-8k-2T-v2',             
+                             'vocab_size': 512, 'hidden_size':                  
+                             4096, 'num_filters': 4096,                         
+                             'hcl_layer_idxs': [2, 6, 9, 13, 16,                
+                             20, 23, 27, 30], 'hcm_layer_idxs': [1,             
+                             5, 8, 12, 15, 19, 22, 26, 29],                     
+                             'hcs_layer_idxs': [0, 4, 7, 11, 14,                
+                             18, 21, 25, 28], 'attn_layer_idxs':                
+                             [3, 10, 17, 24, 31],                               
+                             'hcm_filter_length': 128,                          
+                             'hcl_filter_groups': 4096,                         
+                             'hcm_filter_groups': 256,                          
+                             'hcs_filter_groups': 256,                          
+                             'hcs_filter_length': 7, 'num_layers':              
+                             32, 'short_filter_length': 3,                      
+                             'num_attention_heads': 32,                         
+                             'short_filter_bias': False,                        
+                             'mlp_init_method':                                 
+                             'torch.nn.init.zeros_',                            
+                             'mlp_output_init_method':                          
+                             'torch.nn.init.zeros_', 'eps': 1e-06,              
+                             'state_size': 16, 'rotary_emb_base':               
+                             10000, 'rotary_emb_scaling_factor':                
+                             128,                                               
+                             'use_interpolated_rotary_pos_emb':                 
+                             True, 'make_vocab_size_divisible_by':              
+                             8, 'inner_size_multiple_of': 16,                   
+                             'inner_mlp_size': 11264,                           
+                             'log_intermediate_values': False,                  
+                             'proj_groups': 1,                                  
+                             'hyena_filter_groups': 1,                          
+                             'column_split_hyena': False,                       
+                             'column_split': True, 'interleave':                
+                             True, 'evo2_style_activations': True,              
+                             'model_parallel_size': 1,                          
+                             'pipe_parallel_size': 1,                           
+                             'tie_embeddings': True,                            
+                             'mha_out_proj_bias': True,                         
+                             'hyena_out_proj_bias': True,                       
+                             'hyena_flip_x1x2': False,                          
+                             'qkv_proj_bias': False,                            
+                             'use_fp8_input_projections': False,                
+                             'max_seqlen': 1048576,                             
+                             'max_batch_size': 1, 'final_norm':                 
+                             True, 'use_flash_attn': True,                      
+                             'use_flash_rmsnorm': False,                        
+                             'use_flash_depthwise': False,                      
+                             'use_flashfft': False,                             
+                             'use_laughing_hyena': False,                       
+                             'inference_mode': True,                            
+                             'tokenizer_type':                                  
+                             'CharLevelTokenizer', 'prefill_style':             
+                             'fft', 'mlp_activation': 'gelu',                   
+                             'print_activations': False, 'Loader':              
+                             <class 'yaml.loader.FullLoader'>}                  
+                    INFO     StripedHyena - INFO - Initializing 32  model.py:678
+                             blocks...                                          
+                    INFO     StripedHyena - INFO - Distributing     model.py:685
+                             across 1 GPUs, approximately 32 layers             
+                             per GPU                                            
+
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=0 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 0: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=1 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 1: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=2 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 2: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=3 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 3: 205533184                             
+[1A  0%|          | 0/32 [00:00<?, ?it/s]
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=4 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 4: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=5 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 5: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=6 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 6: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=7 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 7: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=8 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 8: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=9 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 9: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=10 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 10: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=11 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 11: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=12 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 12: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=13 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 13: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=14 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 14: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=15 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 15: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=16 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 16: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=17 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 17: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=18 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 18: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=19 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 19: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=20 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 20: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=21 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 21: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=22 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 22: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=23 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 23: 205705216                            
+[1A 12%|█▎        | 4/32 [00:00<00:01, 20.97it/s]
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=24 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 24: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=25 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 25: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=26 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 26: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=27 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 27: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=28 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 28: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=29 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 29: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=30 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 30: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=31 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 31: 205533184                            
+[1A 75%|███████▌  | 24/32 [00:00<00:00, 96.92it/s]
+[1A100%|██████████| 32/32 [00:00<00:00, 95.59it/s]
+                    INFO     StripedHyena - INFO - Initialized      model.py:723
+                             model                                              
+                    INFO     vortex.model.utils - INFO - Loading     utils.py:92
+                             /__modal/volumes/vo-hDcqaXeUg5oSDhO3cxJ            
+                             Vb0/hf/hub/models--arcinstitute--evo2_7            
+                             b/snapshots/bda0089f92582d5baabf0f22d9f            
+                             c85f3588f6b58/evo2_7b.pt                           
+Extra keys in state_dict: {'blocks.0.projections._extra_state', 'blocks.10.mixer.dense._extra_state', 'blocks.13.projections._extra_state', 'blocks.12.projections._extra_state', 'blocks.11.projections._extra_state', 'blocks.17.mixer.dense._extra_state', 'blocks.9.mixer.mixer.filter.t', 'blocks.27.mixer.mixer.filter.t', 'blocks.8.projections._extra_state', 'blocks.22.projections._extra_state', 'blocks.29.projections._extra_state', 'blocks.20.mixer.mixer.filter.t', 'blocks.28.projections._extra_state', 'blocks.2.mixer.mixer.filter.t', 'blocks.27.projections._extra_state', 'blocks.18.projections._extra_state', 'blocks.23.mixer.mixer.filter.t', 'blocks.24.mixer.attn._extra_state', 'blocks.1.projections._extra_state', 'blocks.30.projections._extra_state', 'blocks.31.mixer.dense._extra_state', 'blocks.7.projections._extra_state', 'blocks.3.mixer.dense._extra_state', 'blocks.20.projections._extra_state', 'blocks.2.projections._extra_state', 'blocks.9.projections._extra_state', 'blocks.30.mixer.mixer.filter.t', 'blocks.13.mixer.mixer.filter.t', 'blocks.14.projections._extra_state', 'blocks.6.projections._extra_state', 'unembed.weight', 'blocks.3.mixer.attn._extra_state', 'blocks.26.projections._extra_state', 'blocks.15.projections._extra_state', 'blocks.23.projections._extra_state', 'blocks.25.projections._extra_state', 'blocks.16.projections._extra_state', 'blocks.24.mixer.dense._extra_state', 'blocks.6.mixer.mixer.filter.t', 'blocks.16.mixer.mixer.filter.t', 'blocks.21.projections._extra_state', 'blocks.31.mixer.attn._extra_state', 'blocks.5.projections._extra_state', 'blocks.4.projections._extra_state', 'blocks.17.mixer.attn._extra_state', 'blocks.10.mixer.attn._extra_state', 'blocks.19.projections._extra_state'}
+[12/14/26 08:56:05] INFO     StripedHyena - INFO - Adjusting Wqkv  model.py:1008
+                             for column split (permuting rows)                  
+  ref                        n=817 left=8192 mean=-1.3160064599432297 (5.13s, 34,402 tok)
+  b0                         n=817 left=8192 mean=-1.3204497870791936 (2.07s, 34,402 tok)
+  b20                        n=817 left=8192 mean=-1.320173992411743 (2.07s, 34,402 tok)
+  b40                        n=817 left=8192 mean=-1.3179825028014738 (2.08s, 34,402 tok)
+  b60                        n=817 left=8192 mean=-1.3168334241961033 (2.08s, 34,402 tok)
+  b80                        n=817 left=8192 mean=-1.3159739595440056 (2.08s, 34,402 tok)
+  b100                       n=817 left=8192 mean=-1.3207978338842148 (2.08s, 34,402 tok)
+  b120                       n=817 left=8192 mean=-1.322778030774001 (2.08s, 34,402 tok)
+  b140                       n=817 left=8192 mean=-1.318503203087075 (2.08s, 34,402 tok)
+  b160                       n=817 left=8192 mean=-1.3216527427023452 (2.08s, 34,402 tok)
+  b180                       n=817 left=8192 mean=-1.3196176084048015 (2.08s, 34,402 tok)
+  b200                       n=817 left=8192 mean=-1.3173861837007717 (2.08s, 34,402 tok)
+  b220                       n=817 left=8192 mean=-1.3197703868369577 (2.08s, 34,402 tok)
+  b240                       n=817 left=8192 mean=-1.318530958241611 (2.08s, 34,402 tok)
+  b260                       n=817 left=8192 mean=-1.3199481068582546 (2.09s, 34,402 tok)
+  b280                       n=817 left=8192 mean=-1.3207558580609255 (2.08s, 34,402 tok)
+  b300                       n=817 left=8192 mean=-1.3150212457962107 (2.09s, 34,402 tok)
+  b320                       n=817 left=8192 mean=-1.318682309627679 (2.09s, 34,402 tok)
+  b340                       n=817 left=8192 mean=-1.315961499327983 (2.09s, 34,402 tok)
+  b360                       n=817 left=8192 mean=-1.319434238654747 (2.09s, 34,402 tok)
+  b380                       n=817 left=8192 mean=-1.3165394676577942 (2.09s, 34,402 tok)
+  b400                       n=817 left=8192 mean=-1.317980728213615 (2.09s, 34,402 tok)
+  b420                       n=817 left=8192 mean=-1.3174581059335642 (2.09s, 34,402 tok)
+  b440                       n=817 left=8192 mean=-1.323255623933589 (2.09s, 34,402 tok)
+  b460                       n=817 left=8192 mean=-1.31541249159646 (2.09s, 34,402 tok)
+  b480                       n=817 left=8192 mean=-1.318112243345347 (2.09s, 34,402 tok)
+  b500                       n=817 left=8192 mean=-1.3190319256872998 (2.09s, 34,402 tok)
+  b520                       n=817 left=8192 mean=-1.3160190927354913 (2.09s, 34,402 tok)
+  b540                       n=817 left=8192 mean=-1.3226684180876032 (2.09s, 34,402 tok)
+  b560                       n=817 left=8192 mean=-1.3192394750427587 (2.09s, 34,402 tok)
+  b580                       n=817 left=8192 mean=-1.3160145536995285 (2.09s, 34,402 tok)
+  b600                       n=817 left=8192 mean=-1.317387798643754 (2.09s, 34,402 tok)
+  b620                       n=817 left=8192 mean=-1.3178842568558025 (2.09s, 34,402 tok)
+  b640                       n=817 left=8192 mean=-1.3185768392269877 (2.09s, 34,402 tok)
+  b660                       n=817 left=8192 mean=-1.3152978067882495 (2.09s, 34,402 tok)
+  b680                       n=817 left=8192 mean=-1.3147441607283261 (2.09s, 34,402 tok)
+  b700                       n=817 left=8192 mean=-1.3184911300823767 (2.09s, 34,402 tok)
+  b720                       n=817 left=8192 mean=-1.3163604889717067 (2.09s, 34,402 tok)
+  b740                       n=817 left=8192 mean=-1.3170876516122714 (2.09s, 34,402 tok)
+  b760                       n=817 left=8192 mean=-1.317000727649126 (2.09s, 34,402 tok)
+  b780                       n=817 left=8192 mean=-1.3160644214477213 (2.09s, 34,402 tok)
+  b300                       n=817 left=8192 mean=-1.3157598913956154 (2.09s, 34,402 tok)
+  b440                       n=817 left=8192 mean=-1.321323836302086 (2.09s, 34,402 tok)
+  b640                       n=817 left=8192 mean=-1.3151189969394315 (2.09s, 34,402 tok)
+  b500                       n=817 left=8192 mean=-1.3173120528496027 (2.09s, 34,402 tok)
+  b700                       n=817 left=8192 mean=-1.3187132265824584 (2.09s, 34,402 tok)
+  b220                       n=817 left=8192 mean=-1.3185665194524254 (2.09s, 34,402 tok)
+  b60                        n=817 left=8192 mean=-1.3183488896894047 (2.09s, 34,402 tok)
+  b520                       n=817 left=8192 mean=-1.3174562180093337 (2.09s, 34,402 tok)
+  b80                        n=817 left=8192 mean=-1.3176652338980461 (2.09s, 34,402 tok)
+  b360                       n=817 left=8192 mean=-1.320834559902567 (2.09s, 34,402 tok)
+  b680                       n=817 left=8192 mean=-1.3176256805621862 (2.09s, 34,402 tok)
+  b260                       n=817 left=8192 mean=-1.317208626680304 (2.09s, 34,402 tok)
+anolis_carolinensis        ref=-1.3160 nb=28 null=-0.0192+-0.0132 E1=-0.0092 z=+0.76 rank=22/28 most_neg=-0.0723 [1,410,482 tok 88.6s]
+  ref                        n=791 left=8192 mean=-1.3322645058448035 (2.51s, 34,350 tok)
+  b0                         n=791 left=8192 mean=-1.333994417214665 (2.46s, 34,350 tok)
+  b20                        n=791 left=8192 mean=-1.333981362704833 (2.47s, 34,350 tok)
+  b40                        n=791 left=8192 mean=-1.33770940943554 (2.47s, 34,350 tok)
+  b60                        n=791 left=8192 mean=-1.3379123647203939 (2.47s, 34,350 tok)
+  b80                        n=791 left=8192 mean=-1.334119157754968 (2.47s, 34,350 tok)
+  b100                       n=791 left=8192 mean=-1.3411312022266437 (2.47s, 34,350 tok)
+  b120                       n=791 left=8192 mean=-1.3362269748553313 (2.47s, 34,350 tok)
+  b140                       n=791 left=8192 mean=-1.3382896262158637 (2.47s, 34,350 tok)
+  b160                       n=791 left=8192 mean=-1.3301680277557348 (2.47s, 34,350 tok)
+  b180                       n=791 left=8192 mean=-1.3304855031551213 (2.47s, 34,350 tok)
+  b200                       n=791 left=8192 mean=-1.3299291028008902 (2.47s, 34,350 tok)
+  b220                       n=791 left=8192 mean=-1.331950085239977 (2.46s, 34,350 tok)
+  b240                       n=791 left=8192 mean=-1.3335072459222093 (2.47s, 34,350 tok)
+  b260                       n=791 left=8192 mean=-1.330928651933875 (2.47s, 34,350 tok)
+  b280                       n=791 left=8192 mean=-1.3394586264936421 (2.47s, 34,350 tok)
+  b300                       n=791 left=8192 mean=-1.3321183044675329 (2.47s, 34,350 tok)
+  b320                       n=791 left=8192 mean=-1.3395316196151088 (2.47s, 34,350 tok)
+  b340                       n=791 left=8192 mean=-1.3366961465246607 (2.47s, 34,350 tok)
+  b360                       n=791 left=8192 mean=-1.3393253295973189 (2.47s, 34,350 tok)
+  b380                       n=791 left=8192 mean=-1.334769485007345 (2.47s, 34,350 tok)
+  b400                       n=791 left=8192 mean=-1.332623330855038 (2.47s, 34,350 tok)
+  b420                       n=791 left=8192 mean=-1.339593628339008 (2.47s, 34,350 tok)
+  b440                       n=791 left=8192 mean=-1.3320816936520048 (2.47s, 34,350 tok)
+  b460                       n=791 left=8192 mean=-1.3330575385603078 (2.47s, 34,350 tok)
+  b480                       n=791 left=8192 mean=-1.3330265462926003 (2.47s, 34,350 tok)
+  b500                       n=791 left=8192 mean=-1.3368323786671634 (2.47s, 34,350 tok)
+  b520                       n=791 left=8192 mean=-1.3423364203512744 (2.47s, 34,350 tok)
+  b540                       n=791 left=8192 mean=-1.338383948908443 (2.47s, 34,350 tok)
+  b560                       n=791 left=8192 mean=-1.333251086860782 (2.47s, 34,350 tok)
+  b580                       n=791 left=8192 mean=-1.3307042226628618 (2.47s, 34,350 tok)
+  b600                       n=791 left=8192 mean=-1.3315201493265054 (2.47s, 34,350 tok)
+  b620                       n=791 left=8192 mean=-1.33692558823735 (2.47s, 34,350 tok)
+  b640                       n=791 left=8192 mean=-1.329735381262643 (2.47s, 34,350 tok)
+  b660                       n=791 left=8192 mean=-1.3379086641083777 (2.47s, 34,350 tok)
+  b680                       n=791 left=8192 mean=-1.3385812900536582 (2.47s, 34,350 tok)
+  b700                       n=791 left=8192 mean=-1.331820479272741 (2.47s, 34,350 tok)
+  b720                       n=791 left=8192 mean=-1.3366710893272902 (2.47s, 34,350 tok)
+  b740                       n=791 left=8192 mean=-1.332881307669747 (2.47s, 34,350 tok)
+  b760                       n=791 left=8192 mean=-1.331237406668862 (2.47s, 34,350 tok)
+  b0                         n=791 left=8192 mean=-1.3311393290720457 (2.47s, 34,350 tok)
+  b380                       n=791 left=8192 mean=-1.3351358423190833 (2.47s, 34,350 tok)
+  b300                       n=791 left=8192 mean=-1.3329745340437715 (2.47s, 34,350 tok)
+  b40                        n=791 left=8192 mean=-1.3347928510453697 (2.47s, 34,350 tok)
+  b280                       n=791 left=8192 mean=-1.3403331069970401 (2.47s, 34,350 tok)
+  b260                       n=791 left=8192 mean=-1.332291138948291 (2.47s, 34,350 tok)
+  b180                       n=791 left=8192 mean=-1.3372108235898723 (2.47s, 34,350 tok)
+  b400                       n=791 left=8192 mean=-1.3335007120550206 (2.47s, 34,350 tok)
+  b440                       n=791 left=8192 mean=-1.3349914897407502 (2.47s, 34,350 tok)
+  b200                       n=791 left=8192 mean=-1.331072116320112 (2.47s, 34,350 tok)
+  b680                       n=791 left=8192 mean=-1.33904386037671 (2.47s, 34,350 tok)
+  b540                       n=791 left=8192 mean=-1.3398693649265467 (2.47s, 34,350 tok)
+mus_musculus               ref=-1.3323 nb=27 null=-0.0240+-0.0265 E1=+0.0021 z=+0.99 rank=22/27 most_neg=-0.0843 [1,374,000 tok 98.8s]
+  ref                        n=818 left=8192 mean=-1.326138866450501 (2.04s, 34,404 tok)
+  b0                         n=818 left=8192 mean=-1.326149776687249 (2.04s, 34,404 tok)
+  b20                        n=818 left=8192 mean=-1.3294243174980789 (2.04s, 34,404 tok)
+  b40                        n=818 left=8192 mean=-1.3277308672010752 (2.04s, 34,404 tok)
+  b60                        n=818 left=8192 mean=-1.3281630934523487 (2.04s, 34,404 tok)
+  b80                        n=818 left=8192 mean=-1.3265401610972538 (2.04s, 34,404 tok)
+  b100                       n=818 left=8192 mean=-1.3315034133807955 (2.05s, 34,404 tok)
+  b120                       n=818 left=8192 mean=-1.3194285746672918 (2.04s, 34,404 tok)
+  b140                       n=818 left=8192 mean=-1.3297862852115212 (2.04s, 34,404 tok)
+  b160                       n=818 left=8192 mean=-1.3270218002184095 (2.04s, 34,404 tok)
+  b180                       n=818 left=8192 mean=-1.3299098830205596 (2.04s, 34,404 tok)
+  b200                       n=818 left=8192 mean=-1.328546506086305 (2.05s, 34,404 tok)
+  b220                       n=818 left=8192 mean=-1.3260817857855398 (2.04s, 34,404 tok)
+  b240                       n=818 left=8192 mean=-1.324139126064142 (2.04s, 34,404 tok)
+  b260                       n=818 left=8192 mean=-1.3282792072351521 (2.04s, 34,404 tok)
+  b280                       n=818 left=8192 mean=-1.3315695432039811 (2.05s, 34,404 tok)
+  b300                       n=818 left=8192 mean=-1.3260058250943139 (2.05s, 34,404 tok)
+  b320                       n=818 left=8192 mean=-1.3268299149781975 (2.04s, 34,404 tok)
+  b340                       n=818 left=8192 mean=-1.3299639885903571 (2.04s, 34,404 tok)
+  b360                       n=818 left=8192 mean=-1.3297641227035475 (2.04s, 34,404 tok)
+  b380                       n=818 left=8192 mean=-1.3255366811979663 (2.05s, 34,404 tok)
+  b400                       n=818 left=8192 mean=-1.3279637777790756 (2.05s, 34,404 tok)
+  b420                       n=818 left=8192 mean=-1.325808407078454 (2.03s, 34,404 tok)
+  b440                       n=818 left=8192 mean=-1.3282114708919106 (2.04s, 34,404 tok)
+  b460                       n=818 left=8192 mean=-1.3310425730381152 (2.04s, 34,404 tok)
+  b480                       n=818 left=8192 mean=-1.3300849251394458 (2.04s, 34,404 tok)
+  b500                       n=818 left=8192 mean=-1.334366800040371 (2.04s, 34,404 tok)
+  b520                       n=818 left=8192 mean=-1.3298943338956692 (2.04s, 34,404 tok)
+  b540                       n=818 left=8192 mean=-1.334130815196154 (2.04s, 34,404 tok)
+  b560                       n=818 left=8192 mean=-1.3304464438142287 (2.04s, 34,404 tok)
+  b580                       n=818 left=8192 mean=-1.3277547331777353 (2.04s, 34,404 tok)
+  b600                       n=818 left=8192 mean=-1.326458124011245 (2.04s, 34,404 tok)
+  b620                       n=818 left=8192 mean=-1.3334249233266835 (2.04s, 34,404 tok)
+  b640                       n=818 left=8192 mean=-1.3296490648993653 (2.04s, 34,404 tok)
+  b660                       n=818 left=8192 mean=-1.3275444107927146 (2.04s, 34,404 tok)
+  b680                       n=818 left=8192 mean=-1.3274386535719729 (2.04s, 34,404 tok)
+  b700                       n=818 left=8192 mean=-1.3280740510717872 (2.04s, 34,404 tok)
+  b720                       n=818 left=8192 mean=-1.3262420479199122 (2.04s, 34,404 tok)
+  b740                       n=818 left=8192 mean=-1.326558778950521 (2.05s, 34,404 tok)
+  b760                       n=818 left=8192 mean=-1.325632482767105 (2.05s, 34,404 tok)
+  b780                       n=818 left=8192 mean=-1.3257596618097394 (2.04s, 34,404 tok)
+  b280                       n=818 left=8192 mean=-1.3296598464542029 (2.04s, 34,404 tok)
+  b360                       n=818 left=8192 mean=-1.32815273623449 (2.04s, 34,404 tok)
+  b760                       n=818 left=8192 mean=-1.326735086320082 (2.04s, 34,404 tok)
+  b720                       n=818 left=8192 mean=-1.3264652046131329 (2.05s, 34,404 tok)
+  b440                       n=818 left=8192 mean=-1.3282398857485986 (2.04s, 34,404 tok)
+  b100                       n=818 left=8192 mean=-1.3282943777831084 (2.04s, 34,404 tok)
+  b620                       n=818 left=8192 mean=-1.3255883357271296 (2.05s, 34,404 tok)
+  b240                       n=818 left=8192 mean=-1.3253414546000637 (2.04s, 34,404 tok)
+  b500                       n=818 left=8192 mean=-1.3292736254067758 (2.04s, 34,404 tok)
+  b200                       n=818 left=8192 mean=-1.3274520113517718 (2.04s, 34,404 tok)
+  b640                       n=818 left=8192 mean=-1.3258805268405411 (2.04s, 34,404 tok)
+  b40                        n=818 left=8192 mean=-1.3277748034752377 (2.04s, 34,404 tok)
+alligator_mississippiensis ref=-1.3261 nb=28 null=-0.0090+-0.0106 E1=-0.0090 z=-0.00 rank=17/28 most_neg=-0.0629 [1,410,564 tok 83.7s]
+  ref                        n=815 left=8192 mean=-1.3225480316241094 (2.3s, 34,398 tok)
+  b0                         n=815 left=8192 mean=-1.3204692055111282 (2.29s, 34,398 tok)
+  b20                        n=815 left=8192 mean=-1.328208403389878 (2.29s, 34,398 tok)
+  b40                        n=815 left=8192 mean=-1.325746205065148 (2.29s, 34,398 tok)
+  b60                        n=815 left=8192 mean=-1.3234919647497634 (2.29s, 34,398 tok)
+  b80                        n=815 left=8192 mean=-1.3246721104610186 (2.29s, 34,398 tok)
+  b100                       n=815 left=8192 mean=-1.325404878006391 (2.29s, 34,398 tok)
+  b120                       n=815 left=8192 mean=-1.3282578741114563 (2.29s, 34,398 tok)
+  b140                       n=815 left=8192 mean=-1.3245344706473907 (2.29s, 34,398 tok)
+  b160                       n=815 left=8192 mean=-1.3180292626100083 (2.29s, 34,398 tok)
+  b180                       n=815 left=8192 mean=-1.3266926757397095 (2.29s, 34,398 tok)
+  b200                       n=815 left=8192 mean=-1.323218406526589 (2.29s, 34,398 tok)
+  b220                       n=815 left=8192 mean=-1.3243074705629991 (2.29s, 34,398 tok)
+  b240                       n=815 left=8192 mean=-1.3229675043579991 (2.29s, 34,398 tok)
+  b260                       n=815 left=8192 mean=-1.3272478508437338 (2.29s, 34,398 tok)
+  b280                       n=815 left=8192 mean=-1.3210142911211844 (2.29s, 34,398 tok)
+  b300                       n=815 left=8192 mean=-1.3213700109829931 (2.29s, 34,398 tok)
+  b320                       n=815 left=8192 mean=-1.319451160299266 (2.29s, 34,398 tok)
+  b340                       n=815 left=8192 mean=-1.3264958707101506 (2.29s, 34,398 tok)
+  b360                       n=815 left=8192 mean=-1.322685605031581 (2.29s, 34,398 tok)
+  b380                       n=815 left=8192 mean=-1.3244590170910022 (2.29s, 34,398 tok)
+  b400                       n=815 left=8192 mean=-1.324131078222778 (2.29s, 34,398 tok)
+  b420                       n=815 left=8192 mean=-1.3234692550875657 (2.29s, 34,398 tok)
+  b440                       n=815 left=8192 mean=-1.3239729910174762 (2.29s, 34,398 tok)
+  b460                       n=815 left=8192 mean=-1.3251585630185765 (2.29s, 34,398 tok)
+  b480                       n=815 left=8192 mean=-1.3249579699858567 (2.29s, 34,398 tok)
+  b500                       n=815 left=8192 mean=-1.3279241181224402 (2.29s, 34,398 tok)
+  b520                       n=815 left=8192 mean=-1.328613769423011 (2.29s, 34,398 tok)
+  b540                       n=815 left=8192 mean=-1.3212563402813637 (2.29s, 34,398 tok)
+  b560                       n=815 left=8192 mean=-1.3189682095328723 (2.29s, 34,398 tok)
+  b580                       n=815 left=8192 mean=-1.3192667714291555 (2.29s, 34,398 tok)
+  b600                       n=815 left=8192 mean=-1.3269205363981562 (2.29s, 34,398 tok)
+  b620                       n=815 left=8192 mean=-1.3263421390319894 (2.29s, 34,398 tok)
+  b640                       n=815 left=8192 mean=-1.321639610433871 (2.29s, 34,398 tok)
+  b660                       n=815 left=8192 mean=-1.3266118141039749 (2.29s, 34,398 tok)
+  b680                       n=815 left=8192 mean=-1.329187956031846 (2.29s, 34,398 tok)
+  b700                       n=815 left=8192 mean=-1.3256377444311154 (2.29s, 34,398 tok)
+  b720                       n=815 left=8192 mean=-1.3234356401156795 (2.29s, 34,398 tok)
+  b740                       n=815 left=8192 mean=-1.3252257569801589 (2.29s, 34,398 tok)
+  b760                       n=815 left=8192 mean=-1.3249802577714977 (2.29s, 34,398 tok)
+  b780                       n=815 left=8192 mean=-1.3215923142945107 (2.29s, 34,398 tok)
+  b440                       n=815 left=8192 mean=-1.3239553041619025 (2.29s, 34,398 tok)
+  b220                       n=815 left=8192 mean=-1.3272835634237419 (2.29s, 34,398 tok)
+  b100                       n=815 left=8192 mean=-1.3226253466372109 (2.29s, 34,398 tok)
+  b640                       n=815 left=8192 mean=-1.3219534269871156 (2.29s, 34,398 tok)
+  b680                       n=815 left=8192 mean=-1.32948535465024 (2.29s, 34,398 tok)
+  b620                       n=815 left=8192 mean=-1.3227375774661456 (2.29s, 34,398 tok)
+  b320                       n=815 left=8192 mean=-1.3232574515181816 (2.29s, 34,398 tok)
+  b720                       n=815 left=8192 mean=-1.328810879642978 (2.29s, 34,398 tok)
+  b240                       n=815 left=8192 mean=-1.325808541504152 (2.29s, 34,398 tok)
+  b460                       n=815 left=8192 mean=-1.3211421324431531 (2.29s, 34,398 tok)
+  b760                       n=815 left=8192 mean=-1.3224610366704275 (2.29s, 34,398 tok)
+  b360                       n=815 left=8192 mean=-1.3237032525744175 (2.29s, 34,398 tok)
+python_bivittatus          ref=-1.3225 nb=28 null=-0.0166+-0.0219 E1=-0.0024 z=+0.65 rank=21/28 most_neg=-0.0581 [1,410,318 tok 93.9s]
+wrote /Users/oceanuszhang/zrs-evo2/results/ctx/ism2.json
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/oceanus315/main/ap-6MXz5WKVUALXvXoZrD6dai
+### EDITS
+✓ Initialized. View run at 
+https://modal.com/apps/oceanus315/main/ap-s8yzZ2C9NoFRPLk1ICykjA
+✓ Created objects.
+├── ✓ Uploaded /Users/oceanuszhang/zrs-evo2/modal_ctx.py
+├── ✓ Created Function download_weights.
+└── ✓ Created Function CtxScorer.*.
+[12/14/26 09:04:13] INFO     httpx2 - INFO - HTTP Request: GET   _client.py:1085
+                             https://huggingface.co/api/models/a                
+                             rcinstitute/evo2_7b/revision/main                  
+                             "HTTP/1.1 200 OK"                                  
+
+[1AFetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+[1AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 768.36it/s]
+Found complete file in repo: evo2_7b.pt
+/usr/local/lib/python3.11/site-packages/evo2/models.py:294: UserWarning: Transformer Engine not installed. Falling back to bf16 projections (use_fp8_input_projections=False).
+  warnings.warn(
+                    INFO     StripedHyena - INFO - Initializing     model.py:645
+                             StripedHyena with config:                          
+                             {'model_name': 'shc-evo2-7b-8k-2T-v2',             
+                             'vocab_size': 512, 'hidden_size':                  
+                             4096, 'num_filters': 4096,                         
+                             'hcl_layer_idxs': [2, 6, 9, 13, 16,                
+                             20, 23, 27, 30], 'hcm_layer_idxs': [1,             
+                             5, 8, 12, 15, 19, 22, 26, 29],                     
+                             'hcs_layer_idxs': [0, 4, 7, 11, 14,                
+                             18, 21, 25, 28], 'attn_layer_idxs':                
+                             [3, 10, 17, 24, 31],                               
+                             'hcm_filter_length': 128,                          
+                             'hcl_filter_groups': 4096,                         
+                             'hcm_filter_groups': 256,                          
+                             'hcs_filter_groups': 256,                          
+                             'hcs_filter_length': 7, 'num_layers':              
+                             32, 'short_filter_length': 3,                      
+                             'num_attention_heads': 32,                         
+                             'short_filter_bias': False,                        
+                             'mlp_init_method':                                 
+                             'torch.nn.init.zeros_',                            
+                             'mlp_output_init_method':                          
+                             'torch.nn.init.zeros_', 'eps': 1e-06,              
+                             'state_size': 16, 'rotary_emb_base':               
+                             10000, 'rotary_emb_scaling_factor':                
+                             128,                                               
+                             'use_interpolated_rotary_pos_emb':                 
+                             True, 'make_vocab_size_divisible_by':              
+                             8, 'inner_size_multiple_of': 16,                   
+                             'inner_mlp_size': 11264,                           
+                             'log_intermediate_values': False,                  
+                             'proj_groups': 1,                                  
+                             'hyena_filter_groups': 1,                          
+                             'column_split_hyena': False,                       
+                             'column_split': True, 'interleave':                
+                             True, 'evo2_style_activations': True,              
+                             'model_parallel_size': 1,                          
+                             'pipe_parallel_size': 1,                           
+                             'tie_embeddings': True,                            
+                             'mha_out_proj_bias': True,                         
+                             'hyena_out_proj_bias': True,                       
+                             'hyena_flip_x1x2': False,                          
+                             'qkv_proj_bias': False,                            
+                             'use_fp8_input_projections': False,                
+                             'max_seqlen': 1048576,                             
+                             'max_batch_size': 1, 'final_norm':                 
+                             True, 'use_flash_attn': True,                      
+                             'use_flash_rmsnorm': False,                        
+                             'use_flash_depthwise': False,                      
+                             'use_flashfft': False,                             
+                             'use_laughing_hyena': False,                       
+                             'inference_mode': True,                            
+                             'tokenizer_type':                                  
+                             'CharLevelTokenizer', 'prefill_style':             
+                             'fft', 'mlp_activation': 'gelu',                   
+                             'print_activations': False, 'Loader':              
+                             <class 'yaml.loader.FullLoader'>}                  
+                    INFO     StripedHyena - INFO - Initializing 32  model.py:678
+                             blocks...                                          
+                    INFO     StripedHyena - INFO - Distributing     model.py:685
+                             across 1 GPUs, approximately 32 layers             
+                             per GPU                                            
+
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=0 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 0: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=1 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 1: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=2 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 2: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=3 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 3: 205533184                             
+[1A  0%|          | 0/32 [00:00<?, ?it/s]
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=4 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 4: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=5 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 5: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=6 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 6: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=7 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 7: 205571840                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=8 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 8: 205606912                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=9 to device='cuda:0'                     
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 9: 205705216                             
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=10 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 10: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=11 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 11: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=12 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 12: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=13 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 13: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=14 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 14: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=15 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 15: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=16 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 16: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=17 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 17: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=18 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 18: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=19 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 19: 205606912                            
+[1A 12%|█▎        | 4/32 [00:00<00:01, 20.15it/s]
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=20 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 20: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=21 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 21: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=22 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 22: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=23 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 23: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=24 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 24: 205533184                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=25 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 25: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=26 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 26: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=27 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 27: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=28 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 28: 205571840                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=29 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 29: 205606912                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=30 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 30: 205705216                            
+                    INFO     StripedHyena - INFO - Assigned         model.py:703
+                             layer_idx=31 to device='cuda:0'                    
+                    INFO     StripedHyena - INFO - Parameter count  model.py:704
+                             for block 31: 205533184                            
+[1A 62%|██████▎   | 20/32 [00:00<00:00, 78.15it/s]
+[1A100%|██████████| 32/32 [00:00<00:00, 87.85it/s]
+                    INFO     StripedHyena - INFO - Initialized      model.py:723
+                             model                                              
+                    INFO     vortex.model.utils - INFO - Loading     utils.py:92
+                             /__modal/volumes/vo-hDcqaXeUg5oSDhO3cxJ            
+                             Vb0/hf/hub/models--arcinstitute--evo2_7            
+                             b/snapshots/bda0089f92582d5baabf0f22d9f            
+                             c85f3588f6b58/evo2_7b.pt                           
+Extra keys in state_dict: {'blocks.27.projections._extra_state', 'blocks.3.mixer.attn._extra_state', 'blocks.3.mixer.dense._extra_state', 'blocks.30.mixer.mixer.filter.t', 'blocks.12.projections._extra_state', 'blocks.8.projections._extra_state', 'blocks.5.projections._extra_state', 'blocks.27.mixer.mixer.filter.t', 'blocks.6.projections._extra_state', 'blocks.20.projections._extra_state', 'blocks.2.mixer.mixer.filter.t', 'blocks.30.projections._extra_state', 'blocks.16.projections._extra_state', 'blocks.1.projections._extra_state', 'unembed.weight', 'blocks.26.projections._extra_state', 'blocks.31.mixer.attn._extra_state', 'blocks.19.projections._extra_state', 'blocks.23.projections._extra_state', 'blocks.25.projections._extra_state', 'blocks.17.mixer.attn._extra_state', 'blocks.0.projections._extra_state', 'blocks.10.mixer.attn._extra_state', 'blocks.31.mixer.dense._extra_state', 'blocks.24.mixer.dense._extra_state', 'blocks.9.mixer.mixer.filter.t', 'blocks.18.projections._extra_state', 'blocks.13.mixer.mixer.filter.t', 'blocks.29.projections._extra_state', 'blocks.7.projections._extra_state', 'blocks.24.mixer.attn._extra_state', 'blocks.2.projections._extra_state', 'blocks.9.projections._extra_state', 'blocks.17.mixer.dense._extra_state', 'blocks.22.projections._extra_state', 'blocks.28.projections._extra_state', 'blocks.13.projections._extra_state', 'blocks.16.mixer.mixer.filter.t', 'blocks.6.mixer.mixer.filter.t', 'blocks.10.mixer.dense._extra_state', 'blocks.11.projections._extra_state', 'blocks.20.mixer.mixer.filter.t', 'blocks.14.projections._extra_state', 'blocks.15.projections._extra_state', 'blocks.21.projections._extra_state', 'blocks.4.projections._extra_state', 'blocks.23.mixer.mixer.filter.t'}
+[12/14/26 09:04:20] INFO     StripedHyena - INFO - Adjusting Wqkv  model.py:1008
+                             for column split (permuting rows)                  
+  ref                        n=817 left=8192 mean=-1.3160064599432297 (5.37s, 34,402 tok)
+  e1_true                    n=800 left=8192 mean=-1.314648377224803 (2.49s, 34,368 tok)
+  del_null00                 n=800 left=8192 mean=-1.3171685140579938 (2.29s, 34,368 tok)
+  del_null01                 n=800 left=8192 mean=-1.315391850322485 (2.29s, 34,368 tok)
+  del_null02                 n=800 left=8192 mean=-1.31676335580647 (2.3s, 34,368 tok)
+  del_null03                 n=800 left=8192 mean=-1.3177230431512 (2.3s, 34,368 tok)
+  del_null04                 n=800 left=8192 mean=-1.3142076753079892 (2.3s, 34,368 tok)
+  del_null05                 n=800 left=8192 mean=-1.312683510966599 (2.3s, 34,368 tok)
+  del_null06                 n=800 left=8192 mean=-1.3172533640265465 (2.3s, 34,368 tok)
+  del_null07                 n=800 left=8192 mean=-1.3186389832571148 (2.3s, 34,368 tok)
+  del_null08                 n=800 left=8192 mean=-1.3161749996617436 (2.3s, 34,368 tok)
+  del_null09                 n=800 left=8192 mean=-1.3154089238867164 (2.3s, 34,368 tok)
+  del_null10                 n=800 left=8192 mean=-1.3177577744051814 (2.3s, 34,368 tok)
+  del_null11                 n=800 left=8192 mean=-1.3168603242188692 (2.3s, 34,368 tok)
+anolis_carolinensis        delete ref=-1.3160 true_local=-0.0186 null=-0.0088+-+0.01309 z=-0.75 shuf_z=NA rc_z=NA [481,186 tok 35.4s]
+  ref                        n=815 left=8192 mean=-1.3225480316241094 (2.28s, 34,398 tok)
+  e1_true                    n=832 left=8192 mean=-1.3210954958429704 (1.92s, 34,432 tok)
+  e1_shuf                    n=832 left=8192 mean=-1.3209472346262863 (1.92s, 34,432 tok)
+  e1_rc                      n=832 left=8192 mean=-1.3210080456919968 (1.92s, 34,432 tok)
+  ins_null00                 n=832 left=8192 mean=-1.3232118839827867 (1.92s, 34,432 tok)
+  ins_null01                 n=832 left=8192 mean=-1.3229979767034261 (1.92s, 34,432 tok)
+  ins_null02                 n=832 left=8192 mean=-1.3222113719138389 (1.92s, 34,432 tok)
+  ins_null03                 n=832 left=8192 mean=-1.3221937554816787 (1.92s, 34,432 tok)
+  ins_null04                 n=832 left=8192 mean=-1.3235540668695018 (1.92s, 34,432 tok)
+  ins_null05                 n=832 left=8192 mean=-1.3238034032356853 (1.92s, 34,432 tok)
+  ins_null06                 n=832 left=8192 mean=-1.325179409593917 (1.92s, 34,432 tok)
+  ins_null07                 n=832 left=8192 mean=-1.3225524091305068 (1.92s, 34,432 tok)
+  ins_null08                 n=832 left=8192 mean=-1.3229820971162274 (1.92s, 34,432 tok)
+  ins_null09                 n=832 left=8192 mean=-1.3222190123051405 (1.93s, 34,432 tok)
+  ins_null10                 n=832 left=8192 mean=-1.32282359400191 (1.92s, 34,432 tok)
+  ins_null11                 n=832 left=8192 mean=-1.3237315605824382 (1.92s, 34,432 tok)
+python_bivittatus          insert ref=-1.3225 true_local=+0.0126 null=-0.0021+-+0.00744 z=+1.97 shuf_z=+1.88 rc_z=+2.34 [550,878 tok 31.1s]
+  ref                        n=791 left=8192 mean=-1.3322645058448035 (2.47s, 34,350 tok)
+  e1_true                    n=776 left=8192 mean=-1.3344061393866833 (1.95s, 34,320 tok)
+  del_null00                 n=776 left=8192 mean=-1.3313672300620176 (1.95s, 34,320 tok)
+  del_null01                 n=776 left=8192 mean=-1.3294932957085752 (1.95s, 34,320 tok)
+  del_null02                 n=776 left=8192 mean=-1.332904362801424 (1.95s, 34,320 tok)
+  del_null03                 n=776 left=8192 mean=-1.332111724796369 (1.95s, 34,320 tok)
+  del_null04                 n=776 left=8192 mean=-1.3311080129183446 (1.95s, 34,320 tok)
+  del_null05                 n=776 left=8192 mean=-1.3314953643790226 (1.95s, 34,320 tok)
+  del_null06                 n=776 left=8192 mean=-1.329531353082239 (1.95s, 34,320 tok)
+  del_null07                 n=776 left=8192 mean=-1.3313672300620176 (0.0s, 34,320 tok)
+  del_null09                 n=776 left=8192 mean=-1.3328859627861338 (1.95s, 34,320 tok)
+  del_null10                 n=776 left=8192 mean=-1.3318901194125106 (1.95s, 34,320 tok)
+  del_null11                 n=776 left=8192 mean=-1.3342005529047287 (1.95s, 34,320 tok)
+mus_musculus               delete ref=-1.3323 true_local=-0.0131 null=+0.0000+-+0.00553 z=-2.38 shuf_z=NA rc_z=NA [446,190 tok 23.9s]
+  ref                        n=818 left=8192 mean=-1.326138866450501 (2.03s, 34,404 tok)
+  e1_true                    n=802 left=8192 mean=-1.324647270904812 (2.37s, 34,372 tok)
+  del_null00                 n=802 left=8192 mean=-1.3278223246038703 (2.35s, 34,372 tok)
+  del_null01                 n=802 left=8192 mean=-1.3269387528560406 (2.36s, 34,372 tok)
+  del_null02                 n=802 left=8192 mean=-1.328947589172984 (2.35s, 34,372 tok)
+  del_null03                 n=802 left=8192 mean=-1.3273091328485946 (2.35s, 34,372 tok)
+  del_null04                 n=802 left=8192 mean=-1.3253501254572833 (2.35s, 34,372 tok)
+  del_null05                 n=802 left=8192 mean=-1.3275275824224562 (2.35s, 34,372 tok)
+  del_null06                 n=802 left=8192 mean=-1.32875469694857 (2.35s, 34,372 tok)
+  del_null07                 n=802 left=8192 mean=-1.32563017163788 (2.35s, 34,372 tok)
+  del_null08                 n=802 left=8192 mean=-1.3286241326397494 (2.35s, 34,372 tok)
+  del_null09                 n=802 left=8192 mean=-1.3252055231769782 (2.35s, 34,372 tok)
+  del_null10                 n=802 left=8192 mean=-1.3285295506590917 (2.35s, 34,372 tok)
+  del_null11                 n=802 left=8192 mean=-1.3269952482490468 (2.35s, 34,372 tok)
+alligator_mississippiensis delete ref=-1.3261 true_local=-0.0075 null=-0.0013+-+0.01142 z=-0.54 shuf_z=NA rc_z=NA [481,240 tok 32.6s]
+  ref                        n=1222 left=8192 mean=-1.032656767543134 (2.43s, 35,212 tok)
+  e1_true                    n=1239 left=8192 mean=-1.034829049170862 (2.55s, 35,246 tok)
+  e1_shuf                    n=1239 left=8192 mean=-1.0359371977920635 (2.53s, 35,246 tok)
+  e1_rc                      n=1239 left=8192 mean=-1.035771390353273 (2.53s, 35,246 tok)
+  ins_null00                 n=1239 left=8192 mean=-1.0503407409583776 (2.54s, 35,246 tok)
+  ins_null01                 n=1239 left=8192 mean=-1.0353347658374383 (2.53s, 35,246 tok)
+  ins_null02                 n=1239 left=8192 mean=-1.0568121571839457 (2.53s, 35,246 tok)
+  ins_null03                 n=1239 left=8192 mean=-1.0499985572179935 (2.53s, 35,246 tok)
+  ins_null04                 n=1239 left=8192 mean=-1.0583522364848967 (2.53s, 35,246 tok)
+  ins_null05                 n=1239 left=8192 mean=-1.0380331218897352 (2.53s, 35,246 tok)
+  ins_null06                 n=1239 left=8192 mean=-1.036282932522231 (2.53s, 35,246 tok)
+  ins_null07                 n=1239 left=8192 mean=-1.0365680244125883 (2.53s, 35,246 tok)
+  ins_null08                 n=1239 left=8192 mean=-1.03805441333205 (2.53s, 35,246 tok)
+  ins_null09                 n=1239 left=8192 mean=-1.052283647096219 (2.53s, 35,246 tok)
+  ins_null10                 n=1239 left=8192 mean=-1.050668661340942 (2.53s, 35,246 tok)
+  ins_null11                 n=1239 left=8192 mean=-1.037802826348599 (2.53s, 35,246 tok)
+thamnophis_sirtalis        insert ref=-1.0327 true_local=-0.0236 null=-0.0569+-+0.06712 z=+0.50 shuf_z=+0.33 rc_z=+0.24 [563,902 tok 40.4s]
+wrote /Users/oceanuszhang/zrs-evo2/results/ctx/edits2.json
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/oceanus315/main/ap-s8yzZ2C9NoFRPLk1ICykjA
